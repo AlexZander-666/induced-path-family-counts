@@ -1,0 +1,1702 @@
+@Path103.Cycles.D_card : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (b : ℕ),
+  Path103.Cycles.D α b = Path103.Cycles.d (Fintype.card α) b
+'Path103.Cycles.D_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.D_equiv : ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α]
+  [inst_3 : DecidableEq β] (e : α ≃ β) (b : ℕ), Path103.Cycles.D α b = Path103.Cycles.D β b
+'Path103.Cycles.D_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.D_option : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (b : ℕ),
+  Path103.Cycles.D (Option α) (b + 1) =
+    Fintype.card α * (Path103.Cycles.d (Fintype.card α - 1) b + Path103.Cycles.d (Fintype.card α) (b + 1))
+'Path103.Cycles.D_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.abs_fiber : ∀ (k : ℕ) (z : ℕ × ℕ),
+  (Path103.Cycles.evalCoeff k z.1 z.2).natAbs = {σ | Path103.Cycles.key σ = z}.card
+'Path103.Cycles.abs_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.abs_mass : ∀ (k : ℕ) (t : Finset (ℕ × ℕ)),
+  ∑ z ∈ t, (Path103.Cycles.evalCoeff k z.1 z.2).natAbs = {σ | Path103.Cycles.key σ ∈ t}.card
+'Path103.Cycles.abs_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.abs_mass_full : ∀ (k : ℕ),
+  ∑ z ∈ Finset.range (k + 1) ×ˢ Finset.range (k + 1) with z.1 + 2 * z.2 ≤ k,
+      (Path103.Cycles.evalCoeff k z.1 z.2).natAbs =
+    k.factorial
+'Path103.Cycles.abs_mass_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.abs_mass_le : ∀ (k : ℕ) (t : Finset (ℕ × ℕ)),
+  ∑ z ∈ t, (Path103.Cycles.evalCoeff k z.1 z.2).natAbs ≤ k.factorial
+'Path103.Cycles.abs_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.addend_bits : ∀ (m b : ℕ),
+  (Path103.Cycles.d m b + Path103.Cycles.d (m + 1) (b + 1)).size ≤ (m + 2).size * (m + 2) + 1
+'Path103.Cycles.addend_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.card_class : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (a b : ℕ),
+  Fintype.card { σ // Fintype.card { i // σ i = i } = a ∧ Path103.Cycles.count σ = a + b } =
+    (Fintype.card α).choose a * Path103.Cycles.d (Fintype.card α - a) b
+'Path103.Cycles.card_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.card_exact : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (S : Finset α) (b : ℕ),
+  Fintype.card { σ // Path103.Cycles.fixed σ = S ∧ Path103.Cycles.count σ = b + S.card } =
+    Path103.Cycles.d (Fintype.card α - S.card) b
+'Path103.Cycles.card_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.count_congr : ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] (e : α ≃ β) (σ : Equiv.Perm α),
+  Path103.Cycles.count (e.permCongr σ) = Path103.Cycles.count σ
+'Path103.Cycles.count_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.count_ins : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (a : α) (σ : Equiv.Perm α),
+  Path103.Cycles.count (Path103.Cycles.ins a σ) = Path103.Cycles.count σ
+'Path103.Cycles.count_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.count_le : ∀ {α : Type} [inst : Fintype α] (σ : Equiv.Perm α), Path103.Cycles.count σ ≤ Fintype.card α
+'Path103.Cycles.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.count_option : ∀ {α : Type} [inst : Fintype α] (σ : Equiv.Perm α),
+  Path103.Cycles.count (Equiv.optionCongr σ) = Path103.Cycles.count σ + 1
+'Path103.Cycles.count_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.count_subtype : ∀ {α : Type} [inst : Fintype α] (p : α → Prop) [inst_1 : DecidablePred p]
+  (σ : Equiv.Perm (Subtype p)),
+  Path103.Cycles.count (Equiv.Perm.ofSubtype σ) = Path103.Cycles.count σ + Fintype.card { x // ¬p x }
+'Path103.Cycles.count_subtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_bits : ∀ (n b : ℕ), (Path103.Cycles.d n b).size ≤ n.size * n + 1
+'Path103.Cycles.d_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_bound : ∀ (m b : ℕ), Path103.Cycles.d m b ≤ m.factorial
+'Path103.Cycles.d_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_invalid : ∀ (m b : ℕ), m < 2 * b → Path103.Cycles.d m b = 0
+'Path103.Cycles.d_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_one : ∀ (b : ℕ), Path103.Cycles.d 1 b = 0
+'Path103.Cycles.d_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_rec : ∀ (m b : ℕ),
+  Path103.Cycles.d (m + 2) (b + 1) = (m + 1) * (Path103.Cycles.d m b + Path103.Cycles.d (m + 1) (b + 1))
+'Path103.Cycles.d_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_succ_zero : ∀ (m : ℕ), Path103.Cycles.d (m + 1) 0 = 0
+'Path103.Cycles.d_succ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_zero_succ : ∀ (b : ℕ), Path103.Cycles.d 0 (b + 1) = 0
+'Path103.Cycles.d_zero_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.d_zero_zero : Path103.Cycles.d 0 0 = 1
+'Path103.Cycles.d_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.denominator_bits : ∀ (k a : ℕ), a ≤ k → (a.factorial * (k - a).factorial).size ≤ k.size * k + 1
+'Path103.Cycles.denominator_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalChoose_bits : ∀ (k a : ℕ), (Path103.Cycles.evalChoose k a).size ≤ k.size * k + 1
+'Path103.Cycles.evalChoose_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalChoose_eq : ∀ (k a : ℕ), Path103.Cycles.evalChoose k a = k.choose a
+'Path103.Cycles.evalChoose_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalCoeff_abs : ∀ (k a b : ℕ),
+  (Path103.Cycles.evalCoeff k a b).natAbs = k.choose a * Path103.Cycles.d (k - a) b
+'Path103.Cycles.evalCoeff_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalCoeff_bits : ∀ (k a b : ℕ), (Path103.Cycles.evalCoeff k a b).natAbs.size ≤ k.size * k + 1
+'Path103.Cycles.evalCoeff_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalCoeff_bound : ∀ (k a b : ℕ), (Path103.Cycles.evalCoeff k a b).natAbs ≤ k.factorial
+'Path103.Cycles.evalCoeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalCoeff_eq : ∀ (k a b : ℕ),
+  Path103.Cycles.evalCoeff k a b = ↑(k.choose a) * (-1) ^ (k - a - b) * ↑(Path103.Cycles.d (k - a) b)
+'Path103.Cycles.evalCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalCoeff_sum : ∀ (k a b : ℕ),
+  Path103.Cycles.evalCoeff k a b =
+    ∑ σ with Fintype.card { i // σ i = i } = a ∧ Path103.Cycles.count σ = a + b, ↑(Equiv.Perm.sign σ)
+'Path103.Cycles.evalCoeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalD_eq : ∀ (m b : ℕ), Path103.Cycles.evalD m b = Path103.Cycles.d m b
+'Path103.Cycles.evalD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.evalWork_le : ∀ (m b : ℕ), Path103.Cycles.evalWork m b ≤ 5 * (m + 1) ^ 3
+'Path103.Cycles.evalWork_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.factorial_bits : ∀ (n : ℕ), n.factorial.size ≤ n.size * n + 1
+'Path103.Cycles.factorial_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.fillWork_le : ∀ (m : ℕ) (x y : List ℕ), Path103.Cycles.fillWork m x y ≤ 1 + (m + 2) * (2 * m + 8)
+'Path103.Cycles.fillWork_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.fixedEquiv_count : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (S : Finset α)
+  (σ : ↑(derangements { x // x ∉ S })),
+  Path103.Cycles.count ↑((Path103.Cycles.fixedEquiv S) σ) = Path103.Cycles.count ↑σ + S.card
+'Path103.Cycles.fixedEquiv_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.fixed_card : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (σ : Equiv.Perm α),
+  (Path103.Cycles.fixed σ).card = Fintype.card { i // σ i = i }
+'Path103.Cycles.fixed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.fixed_le_count : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)),
+  (Path103.Cycles.fixed σ).card ≤ Path103.Cycles.count σ
+'Path103.Cycles.fixed_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.ins_derangement : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (a : α) (σ : Equiv.Perm α),
+  Path103.Cycles.ins a σ ∈ derangements (Option α) ↔ Path103.Cycles.fixed σ ⊆ {a}
+'Path103.Cycles.ins_derangement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.ins_none : ∀ {α : Type} [inst : DecidableEq α] (a : α) (σ : Equiv.Perm α),
+  (Path103.Cycles.ins a σ) none = some a
+'Path103.Cycles.ins_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.ins_some : ∀ {α : Type} [inst : DecidableEq α] (a x : α) (σ : Equiv.Perm α),
+  (Path103.Cycles.ins a σ) (some x) = if σ x = a then none else some (σ x)
+'Path103.Cycles.ins_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.key_iff : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (z : ℕ × ℕ),
+  Path103.Cycles.key σ = z ↔ Fintype.card { i // σ i = i } = z.1 ∧ Path103.Cycles.count σ = z.1 + z.2
+'Path103.Cycles.key_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.key_valid : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)),
+  (Path103.Cycles.key σ).1 + 2 * (Path103.Cycles.key σ).2 ≤ k
+'Path103.Cycles.key_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.measuredD_spec : ∀ (m b : ℕ),
+  (Path103.Cycles.measuredD m b).1 = Path103.Cycles.d m b ∧ (Path103.Cycles.measuredD m b).2 ≤ 5 * (m + 1) ^ 3
+'Path103.Cycles.measuredD_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.measuredFill_spec : ∀ (m : ℕ) (x y : List ℕ),
+  Path103.Cycles.measuredFill m x y = (Path103.Cycles.nextRow m x y, Path103.Cycles.fillWork m x y)
+'Path103.Cycles.measuredFill_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.measuredRows_spec : ∀ (m : ℕ),
+  Path103.Cycles.measuredRows m = (Path103.Cycles.rows m, Path103.Cycles.rowWork m)
+'Path103.Cycles.measuredRows_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.mem_fixed : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (σ : Equiv.Perm α) (x : α),
+  x ∈ Path103.Cycles.fixed σ ↔ σ x = x
+'Path103.Cycles.mem_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.nextRow_ok : ∀ {m : ℕ} {x y : List ℕ},
+  Path103.Cycles.RowOK m x →
+    Path103.Cycles.RowOK (m + 1) y → Path103.Cycles.RowOK (m + 2) (Path103.Cycles.nextRow m x y)
+'Path103.Cycles.nextRow_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.partial_bits : ∀ (k n : ℕ) (t : Finset (ℕ × ℕ)) (T : ℕ × ℕ → ℕ),
+  (∀ z ∈ t, T z ≤ 2 ^ (k * n)) →
+    (∑ z ∈ t, Path103.Cycles.evalCoeff k z.1 z.2 * ↑(T z)).natAbs.size ≤ k.size * k + 1 + k * n
+'Path103.Cycles.partial_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.partial_bound : ∀ (k M : ℕ) (t : Finset (ℕ × ℕ)) (T : ℕ × ℕ → ℕ),
+  (∀ z ∈ t, T z ≤ M) → (∑ z ∈ t, Path103.Cycles.evalCoeff k z.1 z.2 * ↑(T z)).natAbs ≤ k.factorial * M
+'Path103.Cycles.partial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.probe_spec : ∀ (x : List ℕ) (i : ℕ),
+  (Path103.Cycles.probe x i).1 = x.getD i 0 ∧ (Path103.Cycles.probe x i).2 = min x.length i + 1
+'Path103.Cycles.probe_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.rowWork_le : ∀ (m : ℕ), Path103.Cycles.rowWork m ≤ 3 * (m + 1) ^ 3
+'Path103.Cycles.rowWork_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.row_entry_bits : ∀ {m : ℕ} {x : List ℕ},
+  Path103.Cycles.RowOK m x → ∀ {v : ℕ}, v ∈ x → v.size ≤ m.size * m + 1
+'Path103.Cycles.row_entry_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.rows_ok : ∀ (m : ℕ),
+  Path103.Cycles.RowOK m (Path103.Cycles.rows m).1 ∧ Path103.Cycles.RowOK (m + 1) (Path103.Cycles.rows m).2
+'Path103.Cycles.rows_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.sign_count : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (σ : Equiv.Perm α),
+  Equiv.Perm.sign σ = (-1) ^ (Fintype.card α - Path103.Cycles.count σ)
+'Path103.Cycles.sign_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Cycles.signed_class : ∀ (k a b : ℕ),
+  ∑ σ with Fintype.card { i // σ i = i } = a ∧ Path103.Cycles.count σ = a + b, ↑(Equiv.Perm.sign σ) =
+    ↑(k.choose a) * (-1) ^ (k - a - b) * ↑(Path103.Cycles.d (k - a) b)
+'Path103.Cycles.signed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.split_ins : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (a : α) (σ : Equiv.Perm α) (b : ℕ),
+  Path103.Cycles.ins a σ ∈ derangements (Option α) ∧ Path103.Cycles.count (Path103.Cycles.ins a σ) = b ↔
+    Path103.Cycles.fixed σ = {a} ∧ Path103.Cycles.count σ = b ∨ Path103.Cycles.fixed σ = ∅ ∧ Path103.Cycles.count σ = b
+'Path103.Cycles.split_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.step : ∀ {α : Type} (σ : Equiv.Perm α) (x : α), Path103.Cycles.q σ (σ x) = Path103.Cycles.q σ x
+'Path103.Cycles.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Cycles.sum_ins : ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (a : α) (b : ℕ),
+  (∑ σ,
+      if Path103.Cycles.ins a σ ∈ derangements (Option α) ∧ Path103.Cycles.count (Path103.Cycles.ins a σ) = b + 1 then 1
+      else 0) =
+    Path103.Cycles.d (Fintype.card α - 1) b + Path103.Cycles.d (Fintype.card α) (b + 1)
+'Path103.Cycles.sum_ins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Anchored.conn : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V},
+  Path103.Geometry.Anchored G X {a} → Path103.Geometry.Conn G X
+'Path103.Geometry.Anchored.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Anchored.isolated : ∀ {V : Type u_1} {G : SimpleGraph V} {L M : Finset V},
+  Path103.Geometry.Anchored G L M → (∀ x ∈ M, (Path103.Geometry.nbr G L x).card = 0) → L ⊆ M
+'Path103.Geometry.Anchored.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Anchored.nonempty : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Anchored G X M → X.Nonempty → M.Nonempty
+'Path103.Geometry.Anchored.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.ClosedOn.neg : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {p : V → Prop},
+  Path103.Geometry.ClosedOn G X p → Path103.Geometry.ClosedOn G X fun v => ¬p v
+'Path103.Geometry.ClosedOn.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Conn.anchor : ∀ {V : Type u_1} {G : SimpleGraph V} {L B : Finset V},
+  Path103.Geometry.Conn G L → B.Nonempty → B ⊆ L → Path103.Geometry.Anchored G L B
+'Path103.Geometry.Conn.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Conn.neighbor : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V},
+  Path103.Geometry.Conn G X → a ∈ X → 1 < X.card → (Path103.Geometry.nbr G X a).Nonempty
+'Path103.Geometry.Conn.neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.all_marked : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.Nonempty → N.card = 2 → Path103.Geometry.Conn G (L ∪ R) → Path103.Geometry.Thin G (L ∪ R) → L = M
+'Path103.Geometry.Cut.all_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.anchor_join : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V},
+  Path103.Geometry.Anchored G L M → Path103.Geometry.Anchored G R N → Path103.Geometry.Anchored G (L ∪ R) (M ∪ N)
+'Path103.Geometry.Cut.anchor_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.cap : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → j → N.Nonempty → Path103.Geometry.Thin G (L ∪ R) → M.card ≤ 2
+'Path103.Geometry.Cut.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.child_anchor : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Path103.Geometry.Anchored G (L ∪ R) (M ∪ N) → Path103.Geometry.Anchored G L M
+'Path103.Geometry.Cut.child_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.child_anchor_r : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Path103.Geometry.Anchored G (L ∪ R) (M ∪ N) → Path103.Geometry.Anchored G R N
+'Path103.Geometry.Cut.child_anchor_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.classify_union : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V}
+  {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G L R M N (o ≠ Path103.Geometry.Op.U) →
+    Path103.Geometry.classify G (L ∪ R) (Path103.Geometry.marks o M N) =
+      Path103.Geometry.delta o (Path103.Geometry.classify G L M) (Path103.Geometry.classify G R N)
+'Path103.Geometry.Cut.classify_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.connect : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.Nonempty → N.Nonempty → Path103.Geometry.Anchored G (L ∪ R) (M ∪ N) → Path103.Geometry.Conn G (L ∪ R)
+'Path103.Geometry.Cut.connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.deg : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {a : V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    a ∈ L →
+      (Path103.Geometry.nbr G (L ∪ R) a).card = (Path103.Geometry.nbr G L a).card + if j ∧ a ∈ M then N.card else 0
+'Path103.Geometry.Cut.deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.degg : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {a : V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    a ∈ R →
+      (Path103.Geometry.nbr G (L ∪ R) a).card = (Path103.Geometry.nbr G R a).card + if j ∧ a ∈ N then M.card else 0
+'Path103.Geometry.Cut.degg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.degree_join : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    Path103.Geometry.Ready G L M →
+      N.card = 1 ∨ N.card = 2 ∧ L.card = 1 → ∀ x ∈ L, (Path103.Geometry.nbr G (L ∪ R) x).card ≤ 2
+'Path103.Geometry.Cut.degree_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.dis : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Disjoint L R
+'Path103.Geometry.Cut.dis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.disMN : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Disjoint M N
+'Path103.Geometry.Cut.disMN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.dual : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G L R M N (o ≠ Path103.Geometry.Op.U) →
+    L.Nonempty →
+      R.Nonempty →
+        (Path103.Geometry.Duo G (L ∪ R) (Path103.Geometry.marks o M N) ↔
+          o = Path103.Geometry.Op.U ∧
+            Path103.Geometry.isPort (Path103.Geometry.classify G L M) ∧
+              Path103.Geometry.isPort (Path103.Geometry.classify G R N))
+'Path103.Geometry.Cut.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.edge : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → ∀ ⦃x : V⦄, x ∈ L → ∀ ⦃y : V⦄, y ∈ R → (G.Adj x y ↔ j ∧ x ∈ M ∧ y ∈ N)
+'Path103.Geometry.Cut.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.flip : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Path103.Geometry.Cut G R L N M j
+'Path103.Geometry.Cut.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.left : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → M ⊆ L
+'Path103.Geometry.Cut.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.line_cases : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j →
+      M.Nonempty →
+        N.Nonempty →
+          (Path103.Geometry.Line G (L ∪ R) ↔
+            Path103.Geometry.Port G L M ∧ Path103.Geometry.Port G R N ∨
+              Path103.Geometry.Port G L M ∧ L.card = 1 ∧ Path103.Geometry.Duo G R N ∨
+                Path103.Geometry.Duo G L M ∧ Path103.Geometry.Port G R N ∧ R.card = 1)
+'Path103.Geometry.Cut.line_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.line_join : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j →
+      Path103.Geometry.Ready G L M →
+        Path103.Geometry.Ready G R N →
+          M.card = 1 → N.card = 1 ∨ N.card = 2 ∧ L.card = 1 → Path103.Geometry.Line G (L ∪ R)
+'Path103.Geometry.Cut.line_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.mark_anchor : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → M.Nonempty → Path103.Geometry.Conn G (L ∪ R) → Path103.Geometry.Anchored G L M
+'Path103.Geometry.Cut.mark_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.mark_ends : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → N.Nonempty → Path103.Geometry.Thin G (L ∪ R) → ∀ x ∈ M, Path103.Geometry.EndAt G L x
+'Path103.Geometry.Cut.mark_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.no_conn : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    L.Nonempty → R.Nonempty → ¬(j ∧ M.Nonempty ∧ N.Nonempty) → ¬Path103.Geometry.Conn G (L ∪ R)
+'Path103.Geometry.Cut.no_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.no_duo : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.Nonempty → N.Nonempty → ∀ {B : Finset V}, B ⊆ M ∪ N → ¬Path103.Geometry.Duo G (L ∪ R) B
+'Path103.Geometry.Cut.no_duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.no_end : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {a : V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j →
+      M.Nonempty →
+        N.card = 2 →
+          Path103.Geometry.Conn G (L ∪ R) →
+            Path103.Geometry.Thin G (L ∪ R) → a ∈ L → Path103.Geometry.EndAt G (L ∪ R) a → False
+'Path103.Geometry.Cut.no_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.nojoin_duo : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    ¬j →
+      L.Nonempty →
+        R.Nonempty →
+          (Path103.Geometry.Duo G (L ∪ R) (M ∪ N) ↔ Path103.Geometry.Port G L M ∧ Path103.Geometry.Port G R N)
+'Path103.Geometry.Cut.nojoin_duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.nojoin_port : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    Path103.Geometry.Duo G (L ∪ R) (M ∪ N) → L.Nonempty → R.Nonempty → Path103.Geometry.Port G L M
+'Path103.Geometry.Cut.nojoin_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.one_port : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.card = 1 → N.Nonempty → Path103.Geometry.Line G (L ∪ R) → Path103.Geometry.Port G L M
+'Path103.Geometry.Cut.one_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.one_side : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.Nonempty → N.Nonempty → Path103.Geometry.Line G (L ∪ R) → M.card = 1 ∨ N.card = 1
+'Path103.Geometry.Cut.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.paths : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G L R M N (o ≠ Path103.Geometry.Op.U) →
+    L.Nonempty →
+      R.Nonempty →
+        (Path103.Geometry.Line G (L ∪ R) ↔
+          o ≠ Path103.Geometry.Op.U ∧
+            Path103.Geometry.pairs (Path103.Geometry.classify G L M) (Path103.Geometry.classify G R N))
+'Path103.Geometry.Cut.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.port_cases : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G L R M N (o ≠ Path103.Geometry.Op.U) →
+    L.Nonempty →
+      R.Nonempty →
+        (Path103.Geometry.Port G (L ∪ R) (Path103.Geometry.marks o M N) ↔
+          o = Path103.Geometry.Op.A ∧
+            Path103.Geometry.classify G L M = Path103.Geometry.State.S ∧
+              Path103.Geometry.isPort (Path103.Geometry.classify G R N))
+'Path103.Geometry.Cut.port_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.restrict_thin : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → Path103.Geometry.Thin G (L ∪ R) → Path103.Geometry.Thin G L
+'Path103.Geometry.Cut.restrict_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.right : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j → N ⊆ R
+'Path103.Geometry.Cut.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Cut.two_duo : ∀ {V : Type u_1} {G : SimpleGraph V} {L R M N : Finset V} {j : Prop},
+  Path103.Geometry.Cut G L R M N j →
+    j → M.card = 2 → N.card = 1 → Path103.Geometry.Line G (L ∪ R) → Path103.Geometry.Duo G L M ∧ R.card = 1
+'Path103.Geometry.Cut.two_duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Duo.marked : ∀ {V : Type u_1} {G : SimpleGraph V} {L M : Finset V},
+  Path103.Geometry.Duo G L M → M.Nonempty
+'Path103.Geometry.Duo.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Duo.nonempty : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Duo G X M → X.Nonempty
+'Path103.Geometry.Duo.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Duo.not_conn : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Duo G X M → ¬Path103.Geometry.Conn G X
+'Path103.Geometry.Duo.not_conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.EndPath.nonempty : ∀ {V : Type u_1} {G : SimpleGraph V} {T B : Finset V},
+  Path103.Geometry.EndPath G T B → T.Nonempty
+'Path103.Geometry.EndPath.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.EndPath.subset : ∀ {V : Type u_1} {G : SimpleGraph V} {T B : Finset V},
+  Path103.Geometry.EndPath G T B → B ⊆ T
+'Path103.Geometry.EndPath.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.Legal.inj : ∀ {V : Type u_1} {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t → Function.Injective t.label
+'Path103.Geometry.Expr.Legal.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.active_subset : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V), t.active ⊆ t.vertices
+'Path103.Geometry.Expr.active_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.Expr.arm_controls : have a := Path103.Geometry.Expr.leaf 0;
+have b := Path103.Geometry.Expr.leaf 1;
+have c := Path103.Geometry.Expr.leaf 2;
+have f := fun x => true;
+Path103.Geometry.Expr.eval f
+      (Path103.Geometry.Expr.node Path103.Geometry.Op.J (Path103.Geometry.Expr.node Path103.Geometry.Op.J a b) c) =
+    Path103.Geometry.State.X ∧
+  Path103.Geometry.Expr.eval f
+        (Path103.Geometry.Expr.node Path103.Geometry.Op.J (Path103.Geometry.Expr.node Path103.Geometry.Op.U a b) c) =
+      Path103.Geometry.State.F ∧
+    Path103.Geometry.Expr.eval f
+          (Path103.Geometry.Expr.node Path103.Geometry.Op.A c (Path103.Geometry.Expr.node Path103.Geometry.Op.U a b)) =
+        Path103.Geometry.State.F ∧
+      Path103.Geometry.Expr.eval (fun x => x != 2)
+            (Path103.Geometry.Expr.node Path103.Geometry.Op.A c
+              (Path103.Geometry.Expr.node Path103.Geometry.Op.U a b)) =
+          Path103.Geometry.State.X ∧
+        Path103.Geometry.Expr.eval (fun x => x != 2)
+              (Path103.Geometry.Expr.node Path103.Geometry.Op.A c
+                (Path103.Geometry.Expr.node Path103.Geometry.Op.J a b)) =
+            Path103.Geometry.State.F ∧
+          Path103.Geometry.Expr.eval (fun x => false)
+              (Path103.Geometry.Expr.node Path103.Geometry.Op.A c
+                (Path103.Geometry.Expr.node Path103.Geometry.Op.J a b)) =
+            Path103.Geometry.State.E
+'Path103.Geometry.Expr.arm_controls' does not depend on any axioms
+@Path103.Geometry.Expr.brecOn.eq : ∀ {V : Type u_2} {motive : Path103.Geometry.Expr V → Sort u_1}
+  (t : Path103.Geometry.Expr V) (F_1 : (t : Path103.Geometry.Expr V) → Path103.Geometry.Expr.below t → motive t),
+  Path103.Geometry.Expr.brecOn t F_1 = F_1 t (Path103.Geometry.Expr.brecOn.go t F_1).2
+'Path103.Geometry.Expr.brecOn.eq' does not depend on any axioms
+@Path103.Geometry.Expr.checkCut_iff : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (o : Path103.Geometry.Op) (l r : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.checkCut G o l r = true ↔
+    Path103.Geometry.Cut G l.vertices r.vertices l.active r.active (o ≠ Path103.Geometry.Op.U)
+'Path103.Geometry.Expr.checkCut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.checkInput_iff : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.checkInput G t = true ↔ Path103.Geometry.Expr.Legal G t ∧ ∀ (x : V), x ∈ t.vertices
+'Path103.Geometry.Expr.checkInput_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.checkTree_iff : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.checkTree G t = true ↔ Path103.Geometry.Expr.Legal G t
+'Path103.Geometry.Expr.checkTree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.checked_eval : ∀ {V : Type u_1} [inst : DecidableEq V] {t : Path103.Geometry.Expr V}
+  [inst_1 : Fintype V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  Path103.Geometry.Expr.checkInput G t = true →
+    ∀ (A : Finset V),
+      Path103.Geometry.accept (Path103.Geometry.Expr.eval (fun x => decide (x ∈ A)) t) ↔ Path103.IsInducedPathSet G A
+'Path103.Geometry.Expr.checked_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.checked_root : ∀ {V : Type u_1} [inst : DecidableEq V] {t : Path103.Geometry.Expr V}
+  [inst_1 : Fintype V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  Path103.Geometry.Expr.checkInput G t = true →
+    ∃ e,
+      ∀ (A : Finset t.Z),
+        Path103.Geometry.accept (t.plan.run A) ↔ Path103.IsInducedPathSet G (Finset.map e.toEmbedding A)
+'Path103.Geometry.Expr.checked_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.covers : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V) (x : V),
+  x ∈ t.vertices ↔ ∃ i, t.label i = x
+'Path103.Geometry.Expr.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.eval_eq : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V) (f : V → Bool),
+  Path103.Geometry.Expr.eval f t = t.plan.run (Path103.Geometry.Expr.chosen f t)
+'Path103.Geometry.Expr.eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.evaluate : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V]
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ (A : Finset V),
+        Path103.Geometry.accept (Path103.Geometry.Expr.eval (fun x => decide (x ∈ A)) t) ↔ Path103.IsInducedPathSet G A
+'Path103.Geometry.Expr.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.Expr.input_controls : Path103.Geometry.Expr.checkInput ⊥
+      (Path103.Geometry.Expr.node Path103.Geometry.Op.U (Path103.Geometry.Expr.leaf false)
+        (Path103.Geometry.Expr.leaf true)) =
+    true ∧
+  Path103.Geometry.Expr.checkInput ⊥
+        (Path103.Geometry.Expr.node Path103.Geometry.Op.J (Path103.Geometry.Expr.leaf false)
+          (Path103.Geometry.Expr.leaf true)) =
+      false ∧
+    Path103.Geometry.Expr.checkInput ⊤
+          (Path103.Geometry.Expr.node Path103.Geometry.Op.J (Path103.Geometry.Expr.leaf false)
+            (Path103.Geometry.Expr.leaf true)) =
+        true ∧
+      Path103.Geometry.Expr.checkInput ⊤
+            (Path103.Geometry.Expr.node Path103.Geometry.Op.A (Path103.Geometry.Expr.leaf false)
+              (Path103.Geometry.Expr.leaf true)) =
+          true ∧
+        Path103.Geometry.Expr.checkInput ⊤
+              (Path103.Geometry.Expr.node Path103.Geometry.Op.U (Path103.Geometry.Expr.leaf false)
+                (Path103.Geometry.Expr.leaf true)) =
+            false ∧
+          Path103.Geometry.Expr.checkInput ⊥ (Path103.Geometry.Expr.leaf false) = false ∧
+            Path103.Geometry.Expr.checkInput ⊥
+                (Path103.Geometry.Expr.node Path103.Geometry.Op.U (Path103.Geometry.Expr.leaf false)
+                  (Path103.Geometry.Expr.node Path103.Geometry.Op.U (Path103.Geometry.Expr.leaf false)
+                    (Path103.Geometry.Expr.leaf true))) =
+              false
+'Path103.Geometry.Expr.input_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.label_mem : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V) (i : t.Z), t.label i ∈ t.vertices
+'Path103.Geometry.Expr.label_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.leaf.inj : ∀ {V : Type u_1} {x x_1 : V},
+  Path103.Geometry.Expr.leaf x = Path103.Geometry.Expr.leaf x_1 → x = x_1
+'Path103.Geometry.Expr.leaf.inj' does not depend on any axioms
+@Path103.Geometry.Expr.legal_plan : ∀ {V : Type u_1} {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∃ Z x x_1 e T,
+        ∀ (A : Finset Z), Path103.Geometry.accept (T.run A) ↔ Path103.IsInducedPathSet G (Finset.map e.toEmbedding A)
+'Path103.Geometry.Expr.legal_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.live_iff : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V) (f : V → Bool),
+  Path103.Geometry.Expr.allLive f t ↔ Path103.Geometry.Expr.eval f t ≠ Path103.Geometry.State.X
+'Path103.Geometry.Expr.live_iff' depends on axioms: [propext]
+@Path103.Geometry.Expr.mark_iff : ∀ {V : Type u_1} [inst : DecidableEq V] (x : V) (t : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.hasMark x t = true ↔ x ∈ t.active
+'Path103.Geometry.Expr.mark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.marked_node : ∀ {V : Type u_1} {G : SimpleGraph V} {l r : Path103.Geometry.Expr V}
+  {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G l.vertices r.vertices l.active r.active (o ≠ Path103.Geometry.Op.U) →
+    ∀ (A : Finset l.Z) (B : Finset r.Z),
+      (l.selected A ∪ r.selected B) ∩ (Path103.Geometry.Expr.node o l r).active =
+        Path103.Geometry.marks o (l.selected A ∩ l.active) (r.selected B ∩ r.active)
+'Path103.Geometry.Expr.marked_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.node.inj : ∀ {V : Type u_1} {o : Path103.Geometry.Op} {l r : Path103.Geometry.Expr V}
+  {o_1 : Path103.Geometry.Op} {l_1 r_1 : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.node o l r = Path103.Geometry.Expr.node o_1 l_1 r_1 → o = o_1 ∧ l = l_1 ∧ r = r_1
+'Path103.Geometry.Expr.node.inj' does not depend on any axioms
+@Path103.Geometry.Expr.nodes_eq : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V), t.nodes + 1 = 2 * Fintype.card t.Z
+'Path103.Geometry.Expr.nodes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.path_live : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V]
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {A : Finset V}, Path103.IsInducedPathSet G A → Path103.Geometry.Expr.allLive (fun x => decide (x ∈ A)) t
+'Path103.Geometry.Expr.path_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.restricted : ∀ {V : Type u_1} {G : SimpleGraph V} {l r : Path103.Geometry.Expr V}
+  {o : Path103.Geometry.Op},
+  Path103.Geometry.Cut G l.vertices r.vertices l.active r.active (o ≠ Path103.Geometry.Op.U) →
+    ∀ (A : Finset l.Z) (B : Finset r.Z),
+      Path103.Geometry.Cut G (l.selected A) (r.selected B) (l.selected A ∩ l.active) (r.selected B ∩ r.active)
+        (o ≠ Path103.Geometry.Op.U)
+'Path103.Geometry.Expr.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.root : ∀ {V : Type u_1} {G : SimpleGraph V} {t : Path103.Geometry.Expr V}
+  (h : Path103.Geometry.Expr.Legal G t) (all : ∀ (x : V), x ∈ t.vertices) (A : Finset t.Z),
+  Path103.Geometry.accept (t.plan.run A) ↔
+    Path103.IsInducedPathSet G (Finset.map (Path103.Geometry.Expr.equiv h all).toEmbedding A)
+'Path103.Geometry.Expr.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.run_correct : ∀ {V : Type u_1} {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    ∀ (A : Finset t.Z), t.plan.run A = Path103.Geometry.classify G (t.selected A) (t.selected A ∩ t.active)
+'Path103.Geometry.Expr.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.selected_node : ∀ {V : Type u_1} {l r : Path103.Geometry.Expr V} {o : Path103.Geometry.Op}
+  (A : Finset (l.Z ⊕ r.Z)), (Path103.Geometry.Expr.node o l r).selected A = l.selected A.toLeft ∪ r.selected A.toRight
+'Path103.Geometry.Expr.selected_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.selected_sub : ∀ {V : Type u_1} (t : Path103.Geometry.Expr V) (A : Finset t.Z),
+  t.selected A ⊆ t.vertices
+'Path103.Geometry.Expr.selected_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.size : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t → (∀ (x : V), x ∈ t.vertices) → t.nodes = 2 * Fintype.card V - 1
+'Path103.Geometry.Expr.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Expr.vertex_iff : ∀ {V : Type u_1} [inst : DecidableEq V] (x : V) (t : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.hasVertex x t = true ↔ x ∈ t.vertices
+'Path103.Geometry.Expr.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Line.nonempty : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V},
+  Path103.Geometry.Line G X → X.Nonempty
+'Path103.Geometry.Line.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.Op.ofNat_ctorIdx : ∀ (x : Path103.Geometry.Op), Path103.Geometry.Op.ofNat x.ctorIdx = x
+'Path103.Geometry.Op.ofNat_ctorIdx' does not depend on any axioms
+@Path103.Geometry.Port.line : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Port G X M → Path103.Geometry.Line G X
+'Path103.Geometry.Port.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Port.nonempty : ∀ {V : Type u_1} {G : SimpleGraph V} {L M : Finset V},
+  Path103.Geometry.Port G L M → M.Nonempty
+'Path103.Geometry.Port.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Ready.anchor : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Ready G X M → Path103.Geometry.Anchored G X M
+'Path103.Geometry.Ready.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Ready.ends : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Ready G X M → ∀ m ∈ M, Path103.Geometry.EndAt G X m
+'Path103.Geometry.Ready.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Ready.free : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Ready G X M → Path103.Geometry.Free G X M
+'Path103.Geometry.Ready.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Ready.thin : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.Ready G X M → Path103.Geometry.Thin G X
+'Path103.Geometry.Ready.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.State.ofNat_ctorIdx : ∀ (x : Path103.Geometry.State), Path103.Geometry.State.ofNat x.ctorIdx = x
+'Path103.Geometry.State.ofNat_ctorIdx' does not depend on any axioms
+@Path103.Geometry.Trace.conn : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → Path103.Geometry.Conn G X
+'Path103.Geometry.Trace.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.edge : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → ∀ i < X.card, ∀ j < X.card, G.Adj (f i) (f j) ↔ i + 1 = j ∨ j + 1 = i
+'Path103.Geometry.Trace.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.ends : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → ∀ i < X.card, Path103.Geometry.EndAt G X (f i) ↔ i = 0 ∨ i + 1 = X.card
+'Path103.Geometry.Trace.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.hit : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → a ∈ X → ∃ i < X.card, f i = a
+'Path103.Geometry.Trace.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.inj : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → ∀ i < X.card, ∀ j < X.card, f i = f j → i = j
+'Path103.Geometry.Trace.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.mem : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → ∀ i < X.card, f i ∈ X
+'Path103.Geometry.Trace.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.Trace.thin : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {f : ℕ → V},
+  Path103.Geometry.Trace G X f → Path103.Geometry.Thin G X
+'Path103.Geometry.Trace.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.allowed_pairs : have qs :=
+  [Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D, Path103.Geometry.State.F];
+have count := fun o =>
+  (List.filter (fun p => Path103.Geometry.delta o p.1 p.2 != Path103.Geometry.State.X) (qs.product qs)).length;
+count Path103.Geometry.Op.U = 4 ∧ count Path103.Geometry.Op.J = 6 ∧ count Path103.Geometry.Op.A = 6
+'Path103.Geometry.allowed_pairs' does not depend on any axioms
+Path103.Geometry.attach_only : ∀ (q : Path103.Geometry.State),
+  Path103.Geometry.delta Path103.Geometry.Op.A q Path103.Geometry.State.D ≠ Path103.Geometry.State.X ↔
+    q = Path103.Geometry.State.S
+'Path103.Geometry.attach_only' does not depend on any axioms
+@Path103.Geometry.classify_drop : ∀ {V : Type u_1} {G : SimpleGraph V} {L M : Finset V},
+  L.Nonempty →
+    Path103.Geometry.classify G L ∅ =
+      if Path103.Geometry.accept (Path103.Geometry.classify G L M) then Path103.Geometry.State.F
+      else Path103.Geometry.State.X
+'Path103.Geometry.classify_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_duo : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.classify G X M = Path103.Geometry.State.D ↔ Path103.Geometry.Duo G X M
+'Path103.Geometry.classify_duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_empty : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.classify G X M = Path103.Geometry.State.E ↔ X = ∅
+'Path103.Geometry.classify_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_leaf : ∀ {V : Type u_1} {G : SimpleGraph V} {a : V},
+  Path103.Geometry.classify G {a} {a} = Path103.Geometry.State.S
+'Path103.Geometry.classify_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_line : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.accept (Path103.Geometry.classify G X M) ↔ Path103.Geometry.Line G X
+'Path103.Geometry.classify_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_port : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.isPort (Path103.Geometry.classify G X M) ↔ Path103.Geometry.Port G X M
+'Path103.Geometry.classify_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.classify_single : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.classify G X M = Path103.Geometry.State.S ↔ Path103.Geometry.Port G X M ∧ X.card = 1
+'Path103.Geometry.classify_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.dead_left : ∀ (o : Path103.Geometry.Op) (r : Path103.Geometry.State),
+  Path103.Geometry.delta o Path103.Geometry.State.X r = Path103.Geometry.State.X
+'Path103.Geometry.dead_left' does not depend on any axioms
+Path103.Geometry.dead_right : ∀ (o : Path103.Geometry.Op) (l : Path103.Geometry.State),
+  Path103.Geometry.delta o l Path103.Geometry.State.X = Path103.Geometry.State.X
+'Path103.Geometry.dead_right' does not depend on any axioms
+@Path103.Geometry.duo_iff : ∀ {V : Type u_1} {G : SimpleGraph V} {T B : Finset V},
+  Path103.Geometry.Duo G T B ↔ Path103.Geometry.TwoArms G T B
+'Path103.Geometry.duo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.line_iff : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V},
+  Path103.Geometry.Line G X ↔ Path103.IsInducedPathSet G X
+'Path103.Geometry.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.literal_table : List.map (Path103.Geometry.row Path103.Geometry.Op.U)
+      [Path103.Geometry.State.E, Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D,
+        Path103.Geometry.State.F, Path103.Geometry.State.X] =
+    [[Path103.Geometry.State.E, Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D,
+        Path103.Geometry.State.F, Path103.Geometry.State.X],
+      [Path103.Geometry.State.S, Path103.Geometry.State.D, Path103.Geometry.State.D, Path103.Geometry.State.X,
+        Path103.Geometry.State.X, Path103.Geometry.State.X],
+      [Path103.Geometry.State.P, Path103.Geometry.State.D, Path103.Geometry.State.D, Path103.Geometry.State.X,
+        Path103.Geometry.State.X, Path103.Geometry.State.X],
+      [Path103.Geometry.State.D, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+        Path103.Geometry.State.X, Path103.Geometry.State.X],
+      [Path103.Geometry.State.F, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+        Path103.Geometry.State.X, Path103.Geometry.State.X],
+      [Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+        Path103.Geometry.State.X, Path103.Geometry.State.X]] ∧
+  List.map (Path103.Geometry.row Path103.Geometry.Op.J)
+        [Path103.Geometry.State.E, Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D,
+          Path103.Geometry.State.F, Path103.Geometry.State.X] =
+      [[Path103.Geometry.State.E, Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D,
+          Path103.Geometry.State.F, Path103.Geometry.State.X],
+        [Path103.Geometry.State.S, Path103.Geometry.State.F, Path103.Geometry.State.F, Path103.Geometry.State.F,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.P, Path103.Geometry.State.F, Path103.Geometry.State.F, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.D, Path103.Geometry.State.F, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.F, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X]] ∧
+    List.map (Path103.Geometry.row Path103.Geometry.Op.A)
+        [Path103.Geometry.State.E, Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.D,
+          Path103.Geometry.State.F, Path103.Geometry.State.X] =
+      [[Path103.Geometry.State.E, Path103.Geometry.State.F, Path103.Geometry.State.F, Path103.Geometry.State.X,
+          Path103.Geometry.State.F, Path103.Geometry.State.X],
+        [Path103.Geometry.State.S, Path103.Geometry.State.P, Path103.Geometry.State.P, Path103.Geometry.State.F,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.P, Path103.Geometry.State.F, Path103.Geometry.State.F, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.D, Path103.Geometry.State.F, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.F, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X],
+        [Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X, Path103.Geometry.State.X,
+          Path103.Geometry.State.X, Path103.Geometry.State.X]]
+'Path103.Geometry.literal_table' does not depend on any axioms
+Path103.Geometry.live_card : Fintype.card { q // q ≠ Path103.Geometry.State.X } = 5
+'Path103.Geometry.live_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.mem_nbr : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a b : V},
+  b ∈ Path103.Geometry.nbr G X a ↔ b ∈ X ∧ G.Adj a b
+'Path103.Geometry.mem_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.nbr_delete : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a b : V},
+  a ∈ X → b ∈ Path103.Geometry.nbr G X a → insert a (Path103.Geometry.nbr G (X.erase a) b) = Path103.Geometry.nbr G X b
+'Path103.Geometry.nbr_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.only : ∀ {V : Type u_1} {X : Finset V} {a : V}, a ∈ X → X.card ≤ 1 → X = {a}
+'Path103.Geometry.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.peel : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V},
+  Path103.Geometry.Conn G X →
+    Path103.Geometry.Thin G X →
+      Path103.Geometry.EndAt G X a →
+        1 < X.card →
+          ∃ b,
+            Path103.Geometry.nbr G X a = {b} ∧
+              Path103.Geometry.Conn G (X.erase a) ∧
+                Path103.Geometry.Thin G (X.erase a) ∧ Path103.Geometry.EndAt G (X.erase a) b
+'Path103.Geometry.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.port_iff : ∀ {V : Type u_1} {G : SimpleGraph V} {T B : Finset V},
+  Path103.Geometry.Port G T B ↔ Path103.Geometry.EndPath G T B
+'Path103.Geometry.port_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.port_of_end : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V},
+  Path103.Geometry.Conn G X → Path103.Geometry.Thin G X → Path103.Geometry.EndAt G X a → Path103.Geometry.Port G X {a}
+'Path103.Geometry.port_of_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.root_accept : ∀ {V : Type u_1} {G : SimpleGraph V} {X M : Finset V},
+  Path103.Geometry.accept (Path103.Geometry.classify G X M) ↔ Path103.IsInducedPathSet G X
+'Path103.Geometry.root_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.singleton_degree : ∀ {V : Type u_1} {G : SimpleGraph V} {L : Finset V} {a : V},
+  a ∈ L → L.card = 1 → (Path103.Geometry.nbr G L a).card = 0
+'Path103.Geometry.singleton_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.state_meaning : ∀ {V : Type u_1} {G : SimpleGraph V} {T B : Finset V},
+  (Path103.Geometry.classify G T B = Path103.Geometry.State.E ↔ T = ∅) ∧
+    (Path103.Geometry.classify G T B = Path103.Geometry.State.S ↔ Path103.Geometry.EndPath G T B ∧ T.card = 1) ∧
+      (Path103.Geometry.classify G T B = Path103.Geometry.State.P ↔ Path103.Geometry.EndPath G T B ∧ 2 ≤ T.card) ∧
+        (Path103.Geometry.classify G T B = Path103.Geometry.State.D ↔ Path103.Geometry.TwoArms G T B) ∧
+          (Path103.Geometry.classify G T B = Path103.Geometry.State.F ↔
+              Path103.IsInducedPathSet G T ∧ ¬Path103.Geometry.EndPath G T B) ∧
+            (Path103.Geometry.classify G T B = Path103.Geometry.State.X ↔
+              T ≠ ∅ ∧ ¬Path103.IsInducedPathSet G T ∧ ¬Path103.Geometry.TwoArms G T B)
+'Path103.Geometry.state_meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Geometry.states_card : Fintype.card Path103.Geometry.State = 6
+'Path103.Geometry.states_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Geometry.trace_from : ∀ {V : Type u_1} {G : SimpleGraph V} {X : Finset V} {a : V},
+  Path103.Geometry.Conn G X →
+    Path103.Geometry.Thin G X → Path103.Geometry.EndAt G X a → ∃ f, Path103.Geometry.Trace G X f ∧ f 0 = a
+'Path103.Geometry.trace_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Meter.Poly.brecOn : ∀ {motive : (a : ℕ → ℕ) → Path103.Meter.Poly a → Prop} {a : ℕ → ℕ}
+  (t : Path103.Meter.Poly a),
+  (∀ (a : ℕ → ℕ) (t : Path103.Meter.Poly a), Path103.Meter.Poly.below t → motive a t) → motive a t
+'Path103.Meter.Poly.brecOn' depends on axioms: [propext]
+@Path103.Meter.exact_output : ∀ {V : Type} (t : Path103.Geometry.Expr V), (Path103.Meter.timed t).1 = Path103.runAll t
+'Path103.Meter.exact_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Meter.fee_le : ∀ {V : Type} (t : Path103.Geometry.Expr V),
+  ∀ c ∈ Path103.outputKeys (Path103.leaves t),
+    ∀ z ∈ Path103.types c.1, Path103.Meter.fee t c z ≤ Path103.Meter.cap (Path103.leaves t)
+'Path103.Meter.fee_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Meter.is_poly : Path103.Meter.Poly Path103.Meter.polynomial
+'Path103.Meter.is_poly' depends on axioms: [propext]
+@Path103.Meter.total_cost : ∀ {V : Type} (t : Path103.Geometry.Expr V) [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V),
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) → (Path103.Meter.timed t).2 ≤ Path103.Meter.polynomial (Fintype.card V)
+'Path103.Meter.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.box_card : ∀ (n : ℕ), (Path103.Outer.box n).card = (n + 1) ^ 3
+'Path103.Outer.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.cellTrace_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V) (c : Path103.Outer.Cell),
+  (Path103.Outer.cellTrace t c).1 = Path103.runCell t c.1 c.2.1 c.2.2
+'Path103.Outer.cellTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.cellTrace_le : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          (Path103.Outer.cellTrace t c).2 ≤ Path103.Outer.perCell (Path103.leaves t)
+'Path103.Outer.cellTrace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.checked_contract : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.checkInput G t = true →
+    (Path103.Outer.checked G t).1 = some (Path103.runAll t) ∧
+      (Path103.Outer.checked G t).2 ≤
+        Path103.Outer.inputBound (Fintype.card V) + Path103.Outer.nonTable (Fintype.card V)
+'Path103.Outer.checked_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.checked_with_output : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V} [inst_2 : DecidableRel G.Adj],
+  Path103.Geometry.Expr.checkInput G t = true →
+    (Path103.Outer.checked G t).2 +
+        ∑ r ∈ Path103.runAll t,
+          (Path103.Outer.packet (Path103.leaves t) r).length * Path103.Outer.unitFee (Path103.leaves t) ≤
+      Path103.Outer.inputBound (Path103.leaves t) + Path103.Outer.nonTable (Path103.leaves t) +
+        (Path103.leaves t + 1) ^ 3 *
+          (4 * Path103.Outer.width (Path103.leaves t) * Path103.Outer.unitFee (Path103.leaves t))
+'Path103.Outer.checked_with_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.coefficient_eq : ∀ (k a b : ℕ), (Path103.Outer.coefficient k a b).1 = Path103.Cycles.evalCoeff k a b
+'Path103.Outer.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.coefficient_steps : ∀ {n k a b : ℕ},
+  k ≤ n → a ≤ k → (Path103.Outer.coefficient k a b).2 ≤ 4 * n + 5 * (n + 1) ^ 3 + 12
+'Path103.Outer.coefficient_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.coefficient_widths : ∀ {n k : ℕ},
+  k ≤ n →
+    ∀ {z : Path103.Outer.Shape},
+      z ∈ Path103.types k →
+        (z.1.factorial * (k - z.1).factorial).size ≤ Path103.Outer.width n ∧
+          (Path103.Cycles.evalChoose k z.1).size ≤ Path103.Outer.width n ∧
+            (Path103.Outer.coefficient k z.1 z.2).1.natAbs.size ≤ Path103.Outer.width n ∧
+              (∀ m ≤ k - z.1 + 1, ∀ (i : ℕ), (Path103.Cycles.d m i).size ≤ Path103.Outer.width n) ∧
+                ∀ (m : ℕ),
+                  m + 2 ≤ k - z.1 + 1 →
+                    ∀ (i : ℕ), (Path103.Cycles.d m i + Path103.Cycles.d (m + 1) (i + 1)).size ≤ Path103.Outer.width n
+'Path103.Outer.coefficient_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.cutSteps_mono : ∀ (n : ℕ) {i j : ℕ}, i ≤ j → Path103.Outer.cutSteps n i ≤ Path103.Outer.cutSteps n j
+'Path103.Outer.cutSteps_mono' depends on axioms: [propext, Quot.sound]
+@Path103.Outer.digits_inj : ∀ {x y w : ℕ},
+  x.size ≤ w → y.size ≤ w → Path103.Outer.digits w x = Path103.Outer.digits w y → x = y
+'Path103.Outer.digits_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.fact_spec : ∀ (m : ℕ), Path103.Outer.fact m = (m.factorial, m)
+'Path103.Outer.fact_spec' depends on axioms: [propext]
+@Path103.Outer.fits_output : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {r : Path103.Outer.Record}, r ∈ Path103.runAll t → Path103.Outer.Fits (Path103.leaves t) r
+'Path103.Outer.fits_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.full_bound : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {M : ℕ} {fee : Path103.Outer.Cell → Path103.Outer.Shape → ℕ},
+        (∀ c ∈ Path103.outputKeys (Path103.leaves t), ∀ z ∈ Path103.types c.1, fee c z ≤ M) →
+          (Path103.Outer.program t).2 + Path103.Outer.tableFees (Path103.leaves t) fee ≤
+            Path103.Outer.nonTable (Path103.leaves t) + (Path103.leaves t + 1) ^ 3 * ((Path103.leaves t + 1) ^ 2 * M)
+'Path103.Outer.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.index_size : ∀ {n k : ℕ}, k ≤ n → k.size ≤ Path103.Outer.width n
+'Path103.Outer.index_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.inputTrace_bound : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.checkInput G t = true →
+    (Path103.Outer.inputTrace G t).2 ≤ Path103.Outer.inputBound (Fintype.card V)
+'Path103.Outer.inputTrace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.inputTrace_eq : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V),
+  (Path103.Outer.inputTrace G t).1 = Path103.Geometry.Expr.checkInput G t
+'Path103.Outer.inputTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.keys_card : ∀ (n : ℕ), 2 * (Path103.outputKeys n).card = (n + 1) ^ 2 * (n + 2)
+'Path103.Outer.keys_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.keys_card_le : ∀ (n : ℕ), (Path103.outputKeys n).card ≤ (n + 1) ^ 3
+'Path103.Outer.keys_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.keyscan_le : ∀ {k n : ℕ}, k ≤ n → Path103.Outer.shapeScan k ≤ 12 * (n + 1) ^ 2 + 4 * (n + 1) + 1
+'Path103.Outer.keyscan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.negPower_spec : ∀ (m : ℕ), Path103.Outer.negPower m = ((-1) ^ m, m)
+'Path103.Outer.negPower_spec' depends on axioms: [propext]
+@Path103.Outer.nonTable_bound : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) → (Path103.Outer.program t).2 ≤ Path103.Outer.nonTable (Path103.leaves t)
+'Path103.Outer.nonTable_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.order_eq : ∀ {V : Type} [inst : Fintype V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t → (∀ (x : V), x ∈ t.vertices) → Path103.leaves t = Fintype.card V
+'Path103.Outer.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.outer_contract : ∀ {V : Type} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      (Path103.Outer.program t).1 = Path103.runAll t ∧
+        (Path103.Outer.program t).2 ≤ Path103.Outer.nonTable (Fintype.card V) ∧
+          (∀ c ∈ Path103.outputKeys (Fintype.card V),
+              ∀ A ⊆ Path103.types c.1,
+                (Path103.Outer.traceSum t c A).1.natAbs.size ≤ Path103.Outer.width (Fintype.card V)) ∧
+            ∀ c ∈ Path103.outputKeys (Fintype.card V),
+              ∀ z ∈ Path103.types c.1,
+                (Path103.Outer.value t c z).size ≤ Path103.Outer.width (Fintype.card V) ∧
+                  (Path103.Outer.termTrace t c z).1.natAbs.size ≤ Path103.Outer.width (Fintype.card V)
+'Path103.Outer.outer_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.output_bits : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∑ r ∈ Path103.runAll t, Path103.Outer.recordBits r.1 r.2 ≤
+        (Path103.leaves t + 1) ^ 3 * (4 * Path103.Outer.word (Path103.leaves t))
+'Path103.Outer.output_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.output_card : ∀ {V : Type} (t : Path103.Geometry.Expr V),
+  2 * (Path103.runAll t).card = (Path103.leaves t + 1) ^ 2 * (Path103.leaves t + 2)
+'Path103.Outer.output_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.output_mem : ∀ {n : ℕ} {c : Path103.Outer.Cell},
+  c ∈ Path103.outputKeys n ↔ c.1 ≤ n ∧ c.2.1 ≤ n ∧ c.2.2 ≤ c.2.1
+'Path103.Outer.output_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.output_size : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          (Path103.runCell t c.1 c.2.1 c.2.2).size ≤ Path103.Outer.width (Path103.leaves t)
+'Path103.Outer.output_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.packet_bits : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      2 * ∑ p ∈ Finset.image (Path103.Outer.packet (Path103.leaves t)) (Path103.runAll t), p.length =
+        (Path103.leaves t + 1) ^ 2 * (Path103.leaves t + 2) * (4 * Path103.Outer.width (Path103.leaves t))
+'Path103.Outer.packet_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.packet_inj : ∀ {n : ℕ} {r s : Path103.Outer.Record},
+  Path103.Outer.Fits n r → Path103.Outer.Fits n s → Path103.Outer.packet n r = Path103.Outer.packet n s → r = s
+'Path103.Outer.packet_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.packet_length : ∀ (n : ℕ) (r : Path103.Outer.Record),
+  (Path103.Outer.packet n r).length = 4 * Path103.Outer.width n
+'Path103.Outer.packet_length' depends on axioms: [propext, Quot.sound]
+@Path103.Outer.packet_write : ∀ {V : Type} {t : Path103.Geometry.Expr V},
+  ∑ r ∈ Path103.runAll t,
+      (Path103.Outer.packet (Path103.leaves t) r).length * Path103.Outer.unitFee (Path103.leaves t) ≤
+    (Path103.leaves t + 1) ^ 3 * (4 * Path103.Outer.width (Path103.leaves t) * Path103.Outer.unitFee (Path103.leaves t))
+'Path103.Outer.packet_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.program_cost : ∀ {V : Type} (t : Path103.Geometry.Expr V),
+  (Path103.Outer.program t).2 =
+    Path103.Outer.setup t + ∑ c ∈ Path103.outputKeys (Path103.leaves t), (Path103.Outer.cellTrace t c).2
+'Path103.Outer.program_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.program_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V), (Path103.Outer.program t).1 = Path103.runAll t
+'Path103.Outer.program_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.quotient_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V) (c : Path103.Outer.Cell),
+  (Path103.Outer.subtotal t c (Path103.types c.1) / ↑c.1.factorial).toNat = Path103.runCell t c.1 c.2.1 c.2.2
+'Path103.Outer.quotient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.record_le : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          Path103.Outer.recordBits c (Path103.runCell t c.1 c.2.1 c.2.2) ≤ 4 * Path103.Outer.word (Path103.leaves t)
+'Path103.Outer.record_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.row_widths : ∀ {n m : ℕ},
+  m ≤ n + 1 →
+    m.factorial.size ≤ Path103.Outer.width n ∧
+      (∀ x ∈ (Path103.Cycles.rows m).1, x.size ≤ Path103.Outer.width n) ∧
+        ∀ (i : ℕ), (Path103.Cycles.d m i).size ≤ Path103.Outer.width n
+'Path103.Outer.row_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.setup_le : ∀ {V : Type} (t : Path103.Geometry.Expr V),
+  Path103.Outer.setup t ≤ Path103.Outer.startBound (Path103.leaves t)
+'Path103.Outer.setup_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.shapes_card_le : ∀ (k : ℕ), (Path103.types k).card ≤ (k + 1) ^ 2
+'Path103.Outer.shapes_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.sign_width : ∀ (i : ℕ), (Path103.Outer.negPower i).1.natAbs = 1
+'Path103.Outer.sign_width' depends on axioms: [propext, Classical.choice]
+@Path103.Outer.small_size : ∀ {n k : ℕ}, k ≤ n + 1 → k.size * k + 1 ≤ Path103.Outer.width n
+'Path103.Outer.small_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.square_card : ∀ (n : ℕ), (Path103.Tables.square n).card = (n + 1) ^ 2
+'Path103.Outer.square_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.subtotal_eq : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          ∀ (A : Finset Path103.Outer.Shape), Path103.Outer.subtotal t c A = Path103.partialNum G c.1 c.2.1 c.2.2 A
+'Path103.Outer.subtotal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.subtotal_size : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          ∀ {A : Finset Path103.Outer.Shape},
+            A ⊆ Path103.types c.1 → (Path103.Outer.subtotal t c A).natAbs.size ≤ Path103.Outer.width (Path103.leaves t)
+'Path103.Outer.subtotal_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.sum_budget : ∀ {ι : Type} {S : Finset ι} {f : ι → ℕ} {M W : ℕ},
+  S.card ≤ M → (∀ i ∈ S, f i ≤ W) → ∑ i ∈ S, f i ≤ M * W
+'Path103.Outer.sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.tableFees_le : ∀ {n M : ℕ} {fee : Path103.Outer.Cell → Path103.Outer.Shape → ℕ},
+  (∀ c ∈ Path103.outputKeys n, ∀ z ∈ Path103.types c.1, fee c z ≤ M) →
+    Path103.Outer.tableFees n fee ≤ (n + 1) ^ 3 * ((n + 1) ^ 2 * M)
+'Path103.Outer.tableFees_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Outer.tariff : ∀ (n : ℕ),
+  Path103.Outer.scanFee (Path103.Outer.word n) ≤ Path103.Outer.unitFee n ∧
+    Path103.Outer.productFee (Path103.Outer.word n) ≤ Path103.Outer.unitFee n ∧
+      Path103.Outer.divisionFee (Path103.Outer.word n) ≤ Path103.Outer.unitFee n ∧
+        Path103.Outer.word n ≤ Path103.Outer.unitFee n
+'Path103.Outer.tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.termTrace_le : ∀ {V : Type} {t : Path103.Geometry.Expr V} {c : Path103.Outer.Cell},
+  c ∈ Path103.outputKeys (Path103.leaves t) →
+    ∀ {z : Path103.Outer.Shape},
+      z ∈ Path103.types c.1 → (Path103.Outer.termTrace t c z).2 ≤ Path103.Outer.perShape (Path103.leaves t)
+'Path103.Outer.termTrace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.term_size : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          ∀ {z : Path103.Outer.Shape},
+            z ∈ Path103.types c.1 → (Path103.Outer.term t c z).natAbs.size ≤ Path103.Outer.width (Path103.leaves t)
+'Path103.Outer.term_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.traceSum_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V) (c : Path103.Outer.Cell)
+  (A : Finset Path103.Outer.Shape), (Path103.Outer.traceSum t c A).1 = Path103.Outer.subtotal t c A
+'Path103.Outer.traceSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.traceSum_le : ∀ {V : Type} {t : Path103.Geometry.Expr V} {c : Path103.Outer.Cell},
+  c ∈ Path103.outputKeys (Path103.leaves t) →
+    (Path103.Outer.traceSum t c (Path103.types c.1)).2 ≤
+      (Path103.leaves t + 1) ^ 2 * Path103.Outer.perShape (Path103.leaves t)
+'Path103.Outer.traceSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.treeTrace_eq : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V),
+  (Path103.Outer.treeTrace G t).1 = Path103.Geometry.Expr.checkTree G t
+'Path103.Outer.treeTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.treeTrace_steps : ∀ {V : Type} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V) (m : ℕ),
+  Path103.Outer.visits t ≤ m →
+    (Path103.Outer.treeTrace G t).2 ≤ Path103.Outer.visits t * Path103.Outer.cutSteps (Fintype.card V) m
+'Path103.Outer.treeTrace_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.types_le : ∀ {k : ℕ} {z : Path103.Outer.Shape}, z ∈ Path103.types k → z.1 + 2 * z.2 ≤ k
+'Path103.Outer.types_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.value_eq : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          ∀ (z : Path103.Outer.Shape), Path103.Outer.value t c z = Path103.forcedCount (fun p => ↑p) z.1 z.2 c.2.1 c.2.2
+'Path103.Outer.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.value_size : ∀ {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {t : Path103.Geometry.Expr V},
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ {c : Path103.Outer.Cell},
+        c ∈ Path103.outputKeys (Path103.leaves t) →
+          ∀ {z : Path103.Outer.Shape},
+            z ∈ Path103.types c.1 → (Path103.Outer.value t c z).size ≤ Path103.Outer.width (Path103.leaves t)
+'Path103.Outer.value_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Outer.visits_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V), Path103.Outer.visits t + 1 = 2 * Path103.leaves t
+'Path103.Outer.visits_eq' depends on axioms: [propext, Quot.sound]
+@Path103.Tables.Code.brecOn.eq : ∀ {Q : Type u_2} {motive : Path103.Tables.Code Q → Sort u_1}
+  (t : Path103.Tables.Code Q) (F_1 : (t : Path103.Tables.Code Q) → Path103.Tables.Code.below t → motive t),
+  Path103.Tables.Code.brecOn t F_1 = F_1 t (Path103.Tables.Code.brecOn.go t F_1).2
+'Path103.Tables.Code.brecOn.eq' does not depend on any axioms
+@Path103.Tables.Code.eval_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (C : Path103.Tables.Code Q),
+  a ≤ n → b ≤ n → Finset.card (Path103.Tables.Code.eval a b n C) ≤ (n + 1) ^ (Fintype.card Q + Fintype.card Q + 2)
+'Path103.Tables.Code.eval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Code.leaf.inj : ∀ {Q : Type u_1} {e s e_1 s_1 : Q},
+  Path103.Tables.Code.leaf e s = Path103.Tables.Code.leaf e_1 s_1 → e = e_1 ∧ s = s_1
+'Path103.Tables.Code.leaf.inj' does not depend on any axioms
+@Path103.Tables.Code.node.inj : ∀ {Q : Type u_1} {δ : Q × Q → Q} {l r : Path103.Tables.Code Q} {δ_1 : Q × Q → Q}
+  {l_1 r_1 : Path103.Tables.Code Q},
+  Path103.Tables.Code.node δ l r = Path103.Tables.Code.node δ_1 l_1 r_1 → δ = δ_1 ∧ l = l_1 ∧ r = r_1
+'Path103.Tables.Code.node.inj' does not depend on any axioms
+@Path103.Tables.Code.rootScans_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (ok : Q → Bool) (C : Path103.Tables.Code Q),
+  a ≤ n →
+    b ≤ n →
+      Path103.Tables.Code.rootScans a b n ok C ≤
+        (n + 1) ^ Fintype.card Q * ((n + 1) ^ Fintype.card Q * Path103.Tables.keyCap (Fintype.card Q) n)
+'Path103.Tables.Code.rootScans_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Code.scanNode_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q],
+  a ≤ n →
+    b ≤ n →
+      ∀ (δ : Q × Q → Q) (L R : Path103.Tables.Cache Q),
+        Finset.card L ≤ Path103.Tables.keyCap (Fintype.card Q) n →
+          Finset.card R ≤ Path103.Tables.keyCap (Fintype.card Q) n →
+            Path103.Tables.Code.scanNode a b n δ L R ≤ Path103.Tables.mergeCap (Fintype.card Q) n
+'Path103.Tables.Code.scanNode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Code.scans_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (C : Path103.Tables.Code Q),
+  a ≤ n → b ≤ n → Path103.Tables.Code.scans a b n C ≤ C.branches * Path103.Tables.mergeCap (Fintype.card Q) n
+'Path103.Tables.Code.scans_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.branches_size : ∀ {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  (T : Path103.Tables.Plan Q Z), T.code.branches + 1 = Fintype.card Z
+'Path103.Tables.Plan.branches_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.brecOn.eq : ∀ {Q : Type u_2}
+  {motive : (V : Type) → [inst : Fintype V] → [inst_1 : DecidableEq V] → Path103.Tables.Plan Q V → Sort u_1} {V : Type}
+  [inst : Fintype V] [inst_1 : DecidableEq V] (t : Path103.Tables.Plan Q V)
+  (F_1 :
+    (V : Type) →
+      [inst : Fintype V] →
+        [inst_2 : DecidableEq V] → (t : Path103.Tables.Plan Q V) → Path103.Tables.Plan.below t → motive V t),
+  Path103.Tables.Plan.brecOn t F_1 = F_1 V t (Path103.Tables.Plan.brecOn.go t F_1).2
+'Path103.Tables.Plan.brecOn.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.cached_root : ∀ {n : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (a b : ℕ) (T : Path103.Tables.Plan Q Z) (ok : Q → Bool)
+  {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n →
+    Path103.Tables.Code.count a b n ok T.code t = Path103.Tables.rootCount a b (ok ∘ T.run) t
+'Path103.Tables.Plan.cached_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.cached_table : ∀ {a b n : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (T : Path103.Tables.Plan Q Z) (p : Path103.Tables.Slots a b Q)
+  {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n →
+    Path103.Tables.onWords a b (Path103.Tables.readCell (Path103.Tables.Code.eval a b n T.code)) p t =
+      Path103.Tables.Plan.table a b T p t
+'Path103.Tables.Plan.cached_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.entry_bound : ∀ {a b : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (T : Path103.Tables.Plan Q Z) (p : Path103.Tables.Slots a b Q)
+  (t : Path103.Tables.Grade), Path103.Tables.Plan.table a b T p t ≤ 2 ^ (Fintype.card Z * (a + b))
+'Path103.Tables.Plan.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.leaf.inj : ∀ {Q : Type u_1} {empty single : Q} {ne : empty ≠ single} {empty_1 single_1 : Q}
+  {ne_1 : empty_1 ≠ single_1},
+  Path103.Tables.Plan.leaf empty single ne = Path103.Tables.Plan.leaf empty_1 single_1 ne_1 →
+    empty = empty_1 ∧ single = single_1
+'Path103.Tables.Plan.leaf.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.lookup_scans : ∀ {a b n : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (T : Path103.Tables.Plan Q Z) (ok : Q → Bool),
+  a ≤ n →
+    b ≤ n →
+      Path103.Tables.Code.scans a b n T.code + Path103.Tables.Code.rootScans a b n ok T.code ≤
+        (Fintype.card Z - 1) * Path103.Tables.mergeCap (Fintype.card Q) n +
+          (n + 1) ^ Fintype.card Q * ((n + 1) ^ Fintype.card Q * Path103.Tables.keyCap (Fintype.card Q) n)
+'Path103.Tables.Plan.lookup_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.node.inj : ∀ {Q : Type u_1} {V W : Type} {inst : Fintype V} {inst_1 : DecidableEq V}
+  {inst_2 : Fintype W} {inst_3 : DecidableEq W} {δ : Q × Q → Q} {L : Path103.Tables.Plan Q V}
+  {R : Path103.Tables.Plan Q W} {δ_1 : Q × Q → Q} {L_1 : Path103.Tables.Plan Q V} {R_1 : Path103.Tables.Plan Q W},
+  Path103.Tables.Plan.node δ L R = Path103.Tables.Plan.node δ_1 L_1 R_1 → δ = δ_1 ∧ L = L_1 ∧ R = R_1
+'Path103.Tables.Plan.node.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.root_correct : ∀ {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (a b : ℕ) (T : Path103.Tables.Plan Q Z) (ok : Q → Bool)
+  (t : Path103.Tables.Grade),
+  Path103.Tables.acceptTable ok (Path103.Tables.Plan.table a b T) t = Path103.Tables.rootCount a b (ok ∘ T.run) t
+'Path103.Tables.Plan.root_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.stored_bound : ∀ {a b n : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (T : Path103.Tables.Plan Q Z) {v : Path103.Tables.Key Q × ℕ},
+  v ∈ Path103.Tables.Code.eval a b n T.code → v.2 ≤ 2 ^ (Fintype.card Z * (a + b))
+'Path103.Tables.Plan.stored_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.table_correct : ∀ {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (a b : ℕ) (T : Path103.Tables.Plan Q Z),
+  Path103.Tables.Plan.table a b T = Path103.Tables.tally T.run Path103.Tables.score
+'Path103.Tables.Plan.table_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Plan.table_hist : ∀ {a b : ℕ} {Q : Type u_1} {Z : Type} [inst : Fintype Z] [inst_1 : DecidableEq Z]
+  [inst_2 : Fintype Q] [inst_3 : DecidableEq Q] (T : Path103.Tables.Plan Q Z) (p q : Path103.Tables.Slots a b Q)
+  (t : Path103.Tables.Grade),
+  Path103.multiplicity p.1 = Path103.multiplicity q.1 →
+    Path103.multiplicity p.2 = Path103.multiplicity q.2 →
+      Path103.Tables.Plan.table a b T p t = Path103.Tables.Plan.table a b T q t
+'Path103.Tables.Plan.table_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.build_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (C : Path103.Tables.Code Q),
+  a ≤ n →
+    b ≤ n →
+      Path103.Tables.Work.build a b n C ≤ (C.branches + C.branches + 1) * Path103.Tables.Work.nodeCap (Fintype.card Q) n
+'Path103.Tables.Work.build_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.gradeBox_bound : ∀ {n : ℕ} {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n → (Path103.Tables.Work.gradeBox t).card ≤ (n + 1) ^ 4
+'Path103.Tables.Work.gradeBox_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.grid_bound : ∀ {a n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q],
+  a ≤ n → (Path103.Tables.grid Q a).card ≤ (n + 1) ^ Fintype.card Q
+'Path103.Tables.Work.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.grid_exact : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (n : ℕ),
+  (Path103.Tables.grid A n).card = (n + 1) ^ Fintype.card A
+'Path103.Tables.Work.grid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.issue_mono : ∀ {x y : ℕ} (k : ℕ),
+  x ≤ y → Path103.Tables.Work.issue k x ≤ Path103.Tables.Work.issue k y
+'Path103.Tables.Work.issue_mono' does not depend on any axioms
+@Path103.Tables.Work.loop_bound : ∀ {A : Type u_1} {s : Finset A} {f : A → ℕ} {k m : ℕ},
+  s.card ≤ k → (∀ x ∈ s, f x ≤ m) → Path103.Tables.Work.loop s f ≤ k * (1 + m)
+'Path103.Tables.Work.loop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.matrixSetup_mono : ∀ {x y : ℕ} (k q : ℕ),
+  x ≤ y → Path103.Tables.Work.matrixSetup k q x ≤ Path103.Tables.Work.matrixSetup k q y
+'Path103.Tables.Work.matrixSetup_mono' does not depend on any axioms
+@Path103.Tables.Work.pairs_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (δ : Q × Q → Q),
+  a ≤ n →
+    b ≤ n →
+      ∀ {k : Path103.Tables.Key Q},
+        k ∈ Path103.Tables.keys Q a b n →
+          Path103.Tables.Work.pairs a b δ k ≤ Path103.Tables.Work.pairCap (Fintype.card Q) n
+'Path103.Tables.Work.pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.root_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (ok : Q → Bool), a ≤ n → b ≤ n → Path103.Tables.Work.root a b ok ≤ Path103.Tables.Work.rootCap (Fintype.card Q) n
+'Path103.Tables.Work.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.saveCharge_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q],
+  a ≤ n → b ≤ n → Path103.Tables.Work.saveCharge Q a b n ≤ Path103.Tables.Work.saveCap (Fintype.card Q) n
+'Path103.Tables.Work.saveCharge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.saveSetup_mono : ∀ {u v w x y z : ℕ} (q : ℕ),
+  u ≤ x → v ≤ y → w ≤ z → Path103.Tables.Work.saveSetup q u v w ≤ Path103.Tables.Work.saveSetup q x y z
+'Path103.Tables.Work.saveSetup_mono' does not depend on any axioms
+@Path103.Tables.Work.setup_bound : ∀ {a n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q],
+  a ≤ n →
+    Path103.Tables.Work.setup Q a ≤
+      Path103.Tables.Work.matrixSetup (Fintype.card Q * Fintype.card Q) (Fintype.card Q)
+        (Path103.Tables.matrixCap (Fintype.card Q) n)
+'Path103.Tables.Work.setup_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.Work.work_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] {V : Type}
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (T : Path103.Tables.Plan Q V) (ok : Q → Bool),
+  Fintype.card V ≤ n →
+    a ≤ n → b ≤ n → Path103.Tables.Work.work a b n ok T.code ≤ Path103.Tables.Work.gridCap (Fintype.card Q) n
+'Path103.Tables.Work.work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.acceptTable_correct : ∀ {a b : ℕ} {V : Type u_1} {Q : Type u_2} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] [inst_2 : Fintype V] [inst_3 : DecidableEq V] (ok : Q → Bool) (σ : Finset V → Q)
+  (t : Path103.Tables.Grade),
+  Path103.Tables.acceptTable ok (Path103.Tables.tally σ Path103.Tables.score) t =
+    Path103.Tables.rootCount a b (ok ∘ σ) t
+'Path103.Tables.acceptTable_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.actual_merge : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] {V W : Type}
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] [inst_4 : Fintype W] [inst_5 : DecidableEq W] (δ : Q × Q → Q)
+  (L : Path103.Tables.Plan Q V) (R : Path103.Tables.Plan Q W) {p q : Q → ℕ} {t : Path103.Tables.Grade},
+  p ∈ Path103.Tables.histograms Q a →
+    q ∈ Path103.Tables.histograms Q b →
+      t ∈ Path103.Tables.square n →
+        Path103.Tables.gridMerge a b δ (Path103.Tables.readCell (Path103.Tables.Code.eval a b n L.code))
+            (Path103.Tables.readCell (Path103.Tables.Code.eval a b n R.code)) p q t ≤
+          2 ^ ((Fintype.card V + Fintype.card W) * (a + b))
+'Path103.Tables.actual_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.actual_partials : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] {V W : Type}
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] [inst_4 : Fintype W] [inst_5 : DecidableEq W] (δ : Q × Q → Q)
+  (L : Path103.Tables.Plan Q V) (R : Path103.Tables.Plan Q W) {p q : Q → ℕ} {t : Path103.Tables.Grade},
+  p ∈ Path103.Tables.histograms Q a →
+    q ∈ Path103.Tables.histograms Q b →
+      t ∈ Path103.Tables.square n →
+        have l := Path103.Tables.readCell (Path103.Tables.Code.eval a b n L.code);
+        have r := Path103.Tables.readCell (Path103.Tables.Code.eval a b n R.code);
+        have d := (Fintype.card V + Fintype.card W) * (a + b) + 1;
+        (∀ S ⊆ Path103.Tables.feasible a δ p,
+            ∀ U ⊆ Path103.Tables.feasible b δ q, ∑ M ∈ S, ∑ H ∈ U, Path103.Tables.term l r p q t M H < 2 ^ d) ∧
+          ∀ M ∈ Path103.Tables.feasible a δ p,
+            ∀ H ∈ Path103.Tables.feasible b δ q, ∀ D ⊆ Path103.Tables.splits t, Path103.Tables.conv l r M H D < 2 ^ d
+'Path103.Tables.actual_partials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.bit_cap : ∀ {v d : ℕ}, v ≤ 2 ^ d → v < 2 ^ (d + 1)
+'Path103.Tables.bit_cap' depends on axioms: [propext, Quot.sound]
+@Path103.Tables.bounded_sum : ∀ {A : Type u_1} {s : Finset A} {f : A → ℕ} {C : ℕ},
+  (∀ x ∈ s, f x ≤ C) → ∑ x ∈ s, f x ≤ s.card * C
+'Path103.Tables.bounded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.candidate_sum : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {M : A → ℕ},
+  M ∈ Path103.Tables.grid A n → ∀ (S : Finset A), ∑ i ∈ S, M i ≤ Fintype.card A * n
+'Path103.Tables.candidate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.coefficient_exact : ∀ {a : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : Fintype B] [inst_3 : DecidableEq B] {δ : A → B} {p : B → ℕ} {M : A → ℕ},
+  p ∈ Path103.Tables.histograms B a →
+    M ∈ Path103.Tables.feasible a δ p →
+      0 < Path103.Tables.histFact p / Path103.Tables.histFact M ∧
+        Path103.Tables.histFact p / Path103.Tables.histFact M * Path103.Tables.histFact M = Path103.Tables.histFact p
+'Path103.Tables.coefficient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.decode_leaf : ∀ {Q : Type u_1} [inst : DecidableEq Q] (empty single : Q),
+  empty ≠ single → ∀ (X : Finset Unit), Path103.Tables.decode single (Path103.Tables.leafState empty single X) = X
+'Path103.Tables.decode_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.decode_word : ∀ {a b : ℕ} {Q : Type u_1} [inst : DecidableEq Q] (empty single : Q),
+  empty ≠ single →
+    ∀ (x : Path103.Tables.Slots a b (Finset Unit)),
+      Path103.Tables.mapSlots (Path103.Tables.decode single)
+          (Path103.Tables.mapSlots (Path103.Tables.leafState empty single) x) =
+        x
+'Path103.Tables.decode_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.fact_partial : ∀ {a : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {p : A → ℕ},
+  p ∈ Path103.Tables.histograms A a → ∀ (S : Finset A), ∏ i ∈ S, (p i).factorial ≤ a.factorial
+'Path103.Tables.fact_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Tables.fact_power : ∀ (n : ℕ), n.factorial ≤ 2 ^ (n * n)
+'Path103.Tables.fact_power' depends on axioms: [propext]
+@Path103.Tables.feasible_card : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] [inst_3 : Fintype B] (n : ℕ) (δ : A → B) (p : B → ℕ),
+  (Path103.Tables.feasible n δ p).card ≤ (n + 1) ^ Fintype.card A
+'Path103.Tables.feasible_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.feasible_hist : ∀ {a : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : Fintype B] [inst_3 : DecidableEq B] {δ : A → B} {p : B → ℕ} {M : A → ℕ},
+  p ∈ Path103.Tables.histograms B a → M ∈ Path103.Tables.feasible a δ p → M ∈ Path103.Tables.histograms A a
+'Path103.Tables.feasible_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.gridLeaf_correct : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (a b : ℕ) (e s : Q),
+  Path103.Tables.onWords a b (Path103.Tables.gridLeaf e s) = Path103.Tables.leafTable e s
+'Path103.Tables.gridLeaf_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.gridMerge_correct : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (a b : ℕ)
+  (δ : Q × Q → Q) (L R : Path103.Tables.GridTable Q),
+  Path103.Tables.onWords a b (Path103.Tables.gridMerge a b δ L R) =
+    Path103.Tables.mergeTable δ (Path103.Tables.onWords a b L) (Path103.Tables.onWords a b R)
+'Path103.Tables.gridMerge_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.gridRoot_correct : ∀ {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (a b : ℕ)
+  (ok : Q → Bool) (T : Path103.Tables.GridTable Q),
+  Path103.Tables.gridRoot a b ok T = Path103.Tables.acceptTable ok (Path103.Tables.onWords a b T)
+'Path103.Tables.gridRoot_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.grid_card : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (n : ℕ),
+  (Path103.Tables.grid A n).card ≤ (n + 1) ^ Fintype.card A
+'Path103.Tables.grid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.group_words : ∀ {h : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] [inst_3 : Fintype B] (δ : A → B) (p : Fin h → B) (f : (Fin h → A) → ℕ),
+  (∀ (q : Fin h → A) (e : Equiv.Perm (Fin h)), f (q ∘ ⇑e) = f q) →
+    ∑ r ∈ Path103.Tables.compatible δ p, f r =
+      ∑ M ∈ (Path103.Tables.matrices δ p).attach,
+        Path103.Tables.histFact (Path103.multiplicity p) / Path103.Tables.histFact ↑M *
+          f (Path103.Tables.representative δ p M)
+'Path103.Tables.group_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.histFact_bound : ∀ {a : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {p : A → ℕ},
+  p ∈ Path103.Tables.histograms A a → Path103.Tables.histFact p ≤ a.factorial
+'Path103.Tables.histFact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.hist_mem : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (p : Fin n → A),
+  Path103.multiplicity p ∈ Path103.Tables.grid A n
+'Path103.Tables.hist_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.hist_partial : ∀ {a : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] {p : A → ℕ},
+  p ∈ Path103.Tables.histograms A a → ∀ (S : Finset A), ∑ i ∈ S, p i ≤ a
+'Path103.Tables.hist_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.hist_total : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (p : Fin n → A),
+  ∑ i, Path103.multiplicity p i = n
+'Path103.Tables.hist_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Tables.hist_true : ∀ (h : ℕ),
+  Path103.Tables.histFact (Path103.multiplicity (Path103.Tables.allTrue h)) = h.factorial
+'Path103.Tables.hist_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.histograms_iff : ∀ {a : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (p : Q → ℕ),
+  p ∈ Path103.Tables.histograms Q a ↔ ∃ f, Path103.multiplicity f = p
+'Path103.Tables.histograms_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.hits_formula : ∀ {a b : ℕ} {V : Type u_1} [inst : DecidableEq V]
+  (x : Path103.Tables.Slots a b (Finset V)) (v : V),
+  Path103.Tables.hits x v = {i | v ∈ x.1 i}.card + {i | v ∈ x.2 i}.card * 2
+'Path103.Tables.hits_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.keys_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q],
+  a ≤ n → b ≤ n → (Path103.Tables.keys Q a b n).card ≤ (n + 1) ^ (Fintype.card Q + Fintype.card Q + 2)
+'Path103.Tables.keys_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.leaf_correct : ∀ {a b : ℕ} {Q : Type u_1} [inst : DecidableEq Q] (empty single : Q),
+  empty ≠ single →
+    Path103.Tables.leafTable empty single =
+      Path103.Tables.tally (Path103.Tables.leafState empty single) Path103.Tables.score
+'Path103.Tables.leaf_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.leaf_decode : ∀ {Q : Type u_1} [inst : DecidableEq Q] (empty single q : Q),
+  Path103.Tables.leafState empty single (Path103.Tables.decode single q) = q ↔ q = empty ∨ q = single
+'Path103.Tables.leaf_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.leaf_grade : ∀ {a b : ℕ} {Q : Type u_1} [inst : DecidableEq Q] (single : Q)
+  (p : Path103.Tables.Slots a b Q),
+  Path103.Tables.score (Path103.Tables.mapSlots (Path103.Tables.decode single) p) = Path103.Tables.leafGrade single p
+'Path103.Tables.leaf_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.matrices_feasible : ∀ {n : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] [inst_3 : Fintype B] (δ : A → B) (p : Fin n → B),
+  Path103.Tables.matrices δ p = Path103.Tables.feasible n δ (Path103.multiplicity p)
+'Path103.Tables.matrices_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.matrix_weight : ∀ {h : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] [inst_3 : Fintype B] (δ : A → B) (p : Fin h → B) (M : ↥(Path103.Tables.matrices δ p)),
+  {r ∈ Path103.Tables.compatible δ p | Path103.multiplicity r = ↑M}.card =
+    Path103.Tables.histFact (Path103.multiplicity p) / Path103.Tables.histFact ↑M
+'Path103.Tables.matrix_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.mem_grid : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (v : A → ℕ),
+  v ∈ Path103.Tables.grid A n ↔ ∀ (i : A), v i ≤ n
+'Path103.Tables.mem_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Tables.mem_splits : ∀ (u v t : Path103.Tables.Grade), (u, v) ∈ Path103.Tables.splits t ↔ u + v = t
+'Path103.Tables.mem_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.mergeTable_correct : ∀ {a b : ℕ} {Q : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] [inst_2 : Fintype X] [inst_3 : Fintype Y] (δ : Q × Q → Q) (σ : X → Q) (τ : Y → Q)
+  (g : Path103.Tables.Slots a b X → Path103.Tables.Grade) (h : Path103.Tables.Slots a b Y → Path103.Tables.Grade),
+  Path103.Tables.SymmetricScore g →
+    Path103.Tables.SymmetricScore h →
+      Path103.Tables.mergeTable δ (Path103.Tables.tally σ g) (Path103.Tables.tally τ h) =
+        Path103.Tables.tally (δ ∘ Prod.map σ τ) (Path103.Tables.pairScore g h)
+'Path103.Tables.mergeTable_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.merge_vertex : ∀ {a b : ℕ} {V : Type u_1} {W : Type u_2} {Q : Type u_3} [inst : Fintype Q]
+  [inst_1 : DecidableEq Q] [inst_2 : Fintype V] [inst_3 : DecidableEq V] [inst_4 : Fintype W] [inst_5 : DecidableEq W]
+  (δ : Q × Q → Q) (σ : Finset V → Q) (τ : Finset W → Q),
+  Path103.Tables.mergeTable δ (Path103.Tables.tally σ Path103.Tables.score)
+      (Path103.Tables.tally τ Path103.Tables.score) =
+    Path103.Tables.tally (fun Z => δ (σ Z.toLeft, τ Z.toRight)) Path103.Tables.score
+'Path103.Tables.merge_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.pairScore_symm : ∀ {a b : ℕ} {X : Type u_1} {Y : Type u_2}
+  (g : Path103.Tables.Slots a b X → Path103.Tables.Grade) (h : Path103.Tables.Slots a b Y → Path103.Tables.Grade),
+  Path103.Tables.SymmetricScore g →
+    Path103.Tables.SymmetricScore h → Path103.Tables.SymmetricScore (Path103.Tables.pairScore g h)
+'Path103.Tables.pairScore_symm' depends on axioms: [Quot.sound]
+@Path103.Tables.partial_conv : ∀ {a b : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : Q × Q → Q)
+  (L R : Path103.Tables.GridTable Q) {p q : Q → ℕ} {t : Path103.Tables.Grade},
+  p ∈ Path103.Tables.histograms Q a →
+    q ∈ Path103.Tables.histograms Q b →
+      ∀ {M H : Q × Q → ℕ},
+        M ∈ Path103.Tables.feasible a δ p →
+          H ∈ Path103.Tables.feasible b δ q →
+            ∀ {D : Finset (Path103.Tables.Grade × Path103.Tables.Grade)},
+              D ⊆ Path103.Tables.splits t → Path103.Tables.conv L R M H D ≤ Path103.Tables.gridMerge a b δ L R p q t
+'Path103.Tables.partial_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.partial_merge : ∀ {a b : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : Q × Q → Q)
+  (L R : Path103.Tables.GridTable Q) (p q : Q → ℕ) (t : Path103.Tables.Grade) {S : Finset (Q × Q → ℕ)},
+  S ⊆ Path103.Tables.feasible a δ p →
+    ∀ {U : Finset (Q × Q → ℕ)},
+      U ⊆ Path103.Tables.feasible b δ q →
+        ∑ M ∈ S, ∑ H ∈ U, Path103.Tables.term L R p q t M H ≤ Path103.Tables.gridMerge a b δ L R p q t
+'Path103.Tables.partial_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.partial_read : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] {V : Type}
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (T : Path103.Tables.Plan Q V) {p q : Q → ℕ} {t : Path103.Tables.Grade},
+  p ∈ Path103.Tables.histograms Q a →
+    q ∈ Path103.Tables.histograms Q b →
+      t ∈ Path103.Tables.square n →
+        ∀ S ⊆ Path103.Tables.Code.eval a b n T.code,
+          Path103.Tables.readCell S p q t < 2 ^ (Fintype.card V * (a + b) + 1)
+'Path103.Tables.partial_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.partial_root : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] {V : Type}
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (T : Path103.Tables.Plan Q V) (ok : Q → Bool)
+  {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n →
+    ∀ {S : Finset (Q → ℕ)},
+      S ⊆ Path103.Tables.feasible a ok (Path103.multiplicity (Path103.Tables.allTrue a)) →
+        ∀ {U : Finset (Q → ℕ)},
+          U ⊆ Path103.Tables.feasible b ok (Path103.multiplicity (Path103.Tables.allTrue b)) →
+            ∑ M ∈ S,
+                ∑ H ∈ U,
+                  a.factorial / Path103.Tables.histFact M * (b.factorial / Path103.Tables.histFact H) *
+                    Path103.Tables.readCell (Path103.Tables.Code.eval a b n T.code) M H t <
+              2 ^ (Fintype.card V * (a + b) + 1)
+'Path103.Tables.partial_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.perm_of_hist : ∀ {h : ℕ} {A : Type u_1} [inst : DecidableEq A] {r q : Fin h → A},
+  Path103.multiplicity r = Path103.multiplicity q → ∃ e, r = q ∘ ⇑e
+'Path103.Tables.perm_of_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.product_bound : ∀ {a b : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : Q × Q → Q)
+  (L R : Path103.Tables.GridTable Q) {p q : Q → ℕ} {t : Path103.Tables.Grade},
+  p ∈ Path103.Tables.histograms Q a →
+    q ∈ Path103.Tables.histograms Q b →
+      ∀ {M H : Q × Q → ℕ},
+        M ∈ Path103.Tables.feasible a δ p →
+          H ∈ Path103.Tables.feasible b δ q →
+            ∀ {w : Path103.Tables.Grade × Path103.Tables.Grade},
+              w ∈ Path103.Tables.splits t →
+                L (Path103.Tables.project Prod.fst M) (Path103.Tables.project Prod.fst H) w.1 *
+                    R (Path103.Tables.project Prod.snd M) (Path103.Tables.project Prod.snd H) w.2 ≤
+                  Path103.Tables.gridMerge a b δ L R p q t
+'Path103.Tables.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.project_hist : ∀ {n : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] (δ : A → B) (p : Fin n → A),
+  Path103.Tables.project δ (Path103.multiplicity p) = Path103.multiplicity (δ ∘ p)
+'Path103.Tables.project_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.project_mem : ∀ {a : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : Fintype B] [inst_3 : DecidableEq B] (δ : A → B) {M : A → ℕ},
+  M ∈ Path103.Tables.histograms A a → Path103.Tables.project δ M ∈ Path103.Tables.histograms B a
+'Path103.Tables.project_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.project_rep : ∀ {n : ℕ} {A : Type u_1} {B : Type u_2} {Q : Type u_3} [inst : DecidableEq Q]
+  [inst_1 : Fintype A] [inst_2 : DecidableEq A] [inst_3 : DecidableEq B] (δ : A → Q) (p : Fin n → Q)
+  (M : ↥(Path103.Tables.matrices δ p)) (f : A → B),
+  Path103.multiplicity (f ∘ Path103.Tables.representative δ p M) = Path103.Tables.project f ↑M
+'Path103.Tables.project_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.read_save : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (T : Path103.Tables.GridTable Q) (p : Path103.Tables.Slots a b Q) {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n →
+    Path103.Tables.onWords a b (Path103.Tables.readCell (Path103.Tables.save a b n T)) p t =
+      Path103.Tables.onWords a b T p t
+'Path103.Tables.read_save' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.realize : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (M : A → ℕ),
+  ∑ i, M i = n → ∃ p, Path103.multiplicity p = M
+'Path103.Tables.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.rep_spec : ∀ {h : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  [inst_2 : DecidableEq B] (δ : A → B) (p : Fin h → B) (M : ↥(Path103.Tables.matrices δ p)),
+  Path103.Tables.representative δ p M ∈ Path103.Tables.compatible δ p ∧
+    Path103.multiplicity (Path103.Tables.representative δ p M) = ↑M
+'Path103.Tables.rep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.root_count_bound : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (ok : Finset V → Bool)
+  (a b : ℕ) (t : Path103.Tables.Grade), Path103.Tables.rootCount a b ok t ≤ 2 ^ (Fintype.card V * (a + b))
+'Path103.Tables.root_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.save_bound : ∀ {a b n : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q]
+  (T : Path103.Tables.GridTable Q),
+  a ≤ n → b ≤ n → Finset.card (Path103.Tables.save a b n T) ≤ (n + 1) ^ (Fintype.card Q + Fintype.card Q + 2)
+'Path103.Tables.save_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.score_sum : ∀ {a b : ℕ} {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V]
+  [inst_2 : Fintype W] [inst_3 : DecidableEq W] (x : Path103.Tables.Slots a b (Finset (V ⊕ W))),
+  Path103.Tables.score x =
+    Path103.Tables.pairScore Path103.Tables.score Path103.Tables.score (Path103.Tables.mapSlots (⇑Finset.sumEquiv) x)
+'Path103.Tables.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.score_symm : ∀ {a b : ℕ} {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V],
+  Path103.Tables.SymmetricScore Path103.Tables.score
+'Path103.Tables.score_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.splits_bounded : ∀ {n : ℕ} {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n →
+    ∀ {w : Path103.Tables.Grade × Path103.Tables.Grade},
+      w ∈ Path103.Tables.splits t → w.1 ∈ Path103.Tables.square n ∧ w.2 ∈ Path103.Tables.square n
+'Path103.Tables.splits_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.splits_card : ∀ {n : ℕ} {t : Path103.Tables.Grade},
+  t ∈ Path103.Tables.square n → (Path103.Tables.splits t).card ≤ (n + 1) ^ 4
+'Path103.Tables.splits_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.square_mem : ∀ {n : ℕ} (t : Path103.Tables.Grade), t ∈ Path103.Tables.square n ↔ t.1 ≤ n ∧ t.2 ≤ n
+'Path103.Tables.square_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.subsum : ∀ {A : Type u_1} {s t : Finset A}, s ⊆ t → ∀ (f : A → ℕ), ∑ x ∈ s, f x ≤ ∑ x ∈ t, f x
+'Path103.Tables.subsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.supported_iff : ∀ {n : ℕ} {Q : Type u_1} [inst : DecidableEq Q] (e s : Q) (p : Fin n → Q),
+  Path103.Tables.supported e s (Path103.multiplicity p) ↔ ∀ (i : Fin n), p i = e ∨ p i = s
+'Path103.Tables.supported_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.tally_compress : ∀ {a b : ℕ} {B : Type u_1} {Q : Type u_2} {X : Type u_3} [inst : Fintype X]
+  [inst_1 : Fintype Q] [inst_2 : DecidableEq Q] [inst_3 : Fintype B] [inst_4 : DecidableEq B] (δ : Q → B) (σ : X → Q)
+  (g : Path103.Tables.Slots a b X → Path103.Tables.Grade),
+  Path103.Tables.SymmetricScore g →
+    ∀ (p : Path103.Tables.Slots a b B) (t : Path103.Tables.Grade),
+      Path103.Tables.tally (δ ∘ σ) g p t =
+        ∑ M ∈ (Path103.Tables.matrices δ p.1).attach,
+          ∑ H ∈ (Path103.Tables.matrices δ p.2).attach,
+            Path103.Tables.histFact (Path103.multiplicity p.1) / Path103.Tables.histFact ↑M *
+                (Path103.Tables.histFact (Path103.multiplicity p.2) / Path103.Tables.histFact ↑H) *
+              Path103.Tables.tally σ g (Path103.Tables.representative δ p.1 M, Path103.Tables.representative δ p.2 H) t
+'Path103.Tables.tally_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.tally_hist : ∀ {a b : ℕ} {Q : Type u_1} {X : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq Q]
+  (σ : X → Q) (g : Path103.Tables.Slots a b X → Path103.Tables.Grade),
+  Path103.Tables.SymmetricScore g →
+    ∀ (p q : Path103.Tables.Slots a b Q) (t : Path103.Tables.Grade),
+      Path103.multiplicity p.1 = Path103.multiplicity q.1 →
+        Path103.multiplicity p.2 = Path103.multiplicity q.2 →
+          Path103.Tables.tally σ g p t = Path103.Tables.tally σ g q t
+'Path103.Tables.tally_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.tally_product : ∀ {a b : ℕ} {A : Type u_1} {B : Type u_2} {X : Type u_3} {Y : Type u_4}
+  [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : DecidableEq A] [inst_3 : DecidableEq B] (σ : X → A) (τ : Y → B)
+  (g : Path103.Tables.Slots a b X → Path103.Tables.Grade) (h : Path103.Tables.Slots a b Y → Path103.Tables.Grade)
+  (r : Path103.Tables.Slots a b (A × B)) (t : Path103.Tables.Grade),
+  Path103.Tables.tally (Prod.map σ τ) (Path103.Tables.pairScore g h) r t =
+    ∑ w ∈ Path103.Tables.splits t,
+      Path103.Tables.tally σ g (Path103.Tables.mapSlots Prod.fst r) w.1 *
+        Path103.Tables.tally τ h (Path103.Tables.mapSlots Prod.snd r) w.2
+'Path103.Tables.tally_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.tally_rename : ∀ {a b : ℕ} {Q : Type u_1} {X : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq Q]
+  (σ : X → Q) (g : Path103.Tables.Slots a b X → Path103.Tables.Grade),
+  Path103.Tables.SymmetricScore g →
+    ∀ (p : Path103.Tables.Slots a b Q) (t : Path103.Tables.Grade) (e : Equiv.Perm (Fin a)) (d : Equiv.Perm (Fin b)),
+      Path103.Tables.tally σ g (Path103.Tables.rename e d p) t = Path103.Tables.tally σ g p t
+'Path103.Tables.tally_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.tally_split : ∀ {a b : ℕ} {Q : Type u_1} {X : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq Q]
+  (σ : X → Q) (g : Path103.Tables.Slots a b X → Path103.Tables.Grade) (D : Finset (Path103.Tables.Slots a b Q))
+  (t : Path103.Tables.Grade),
+  {x | Path103.Tables.mapSlots σ x ∈ D ∧ g x = t}.card = ∑ p ∈ D, Path103.Tables.tally σ g p t
+'Path103.Tables.tally_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.term_bound : ∀ {a b : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : Q × Q → Q)
+  (L R : Path103.Tables.GridTable Q) {p q : Q → ℕ} (t : Path103.Tables.Grade) {M H : Q × Q → ℕ},
+  M ∈ Path103.Tables.feasible a δ p →
+    H ∈ Path103.Tables.feasible b δ q → Path103.Tables.term L R p q t M H ≤ Path103.Tables.gridMerge a b δ L R p q t
+'Path103.Tables.term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Tables.two_factors : ∀ {a b : ℕ} {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : DecidableEq B] {p q : B → ℕ},
+  p ∈ Path103.Tables.histograms B a →
+    q ∈ Path103.Tables.histograms B b →
+      ∀ (M H : A → ℕ),
+        Path103.Tables.histFact p / Path103.Tables.histFact M *
+            (Path103.Tables.histFact q / Path103.Tables.histFact H) ≤
+          2 ^ (a * a + b * b)
+'Path103.Tables.two_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Work.across_bound : ∀ {n : ℕ} (f : ℕ × ℕ → ℕ) (B : ℕ),
+  (∀ (a b : ℕ), a + 2 * b ≤ n → f (a, b) ≤ B) → Path103.Work.across n f ≤ (n + 1) ^ 5 * B
+'Path103.Work.across_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Work.output_count : ∀ (n : ℕ), (Path103.outputKeys n).card ≤ (n + 1) ^ 3
+'Path103.Work.output_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.Work.readCap_formula : ∀ (n : ℕ), Path103.Work.readCap n = 2 * n * (n + 1) ^ 104 + (n + 1) ^ 26
+'Path103.Work.readCap_formula' depends on axioms: [propext]
+@Path103.Work.readRows_le : ∀ {V : Type} (t : Path103.Geometry.Expr V) (a b : ℕ),
+  a + 2 * b ≤ Path103.leaves t → Path103.Work.readRows t (a, b) ≤ Path103.Work.readCap (Path103.leaves t)
+'Path103.Work.readRows_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Work.reads : ∀ {V : Type} (t : Path103.Geometry.Expr V),
+  Path103.Work.across (Path103.leaves t) (Path103.Work.readRows t) ≤
+    (Path103.leaves t + 1) ^ 5 * Path103.Work.readCap (Path103.leaves t)
+'Path103.Work.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.Work.shape_count : ∀ {k n : ℕ}, k ≤ n → (Path103.types k).card ≤ (n + 1) ^ 2
+'Path103.Work.shape_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.all_cells : ∀ {V : Type} (t : Path103.Geometry.Expr V) [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  Path103.Geometry.Expr.Legal G t → (∀ (x : V), x ∈ t.vertices) → Path103.joint t = Path103.unorderedCount G
+'Path103.all_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.before_cancel : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ)
+  {A : Finset (ℕ × ℕ)}, A ⊆ Path103.types k → |Path103.partialNum G k u s A| ≤ ↑k.factorial * 2 ^ (Fintype.card V * k)
+'Path103.before_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.cached_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V) (a b u s : ℕ),
+  u ≤ Path103.leaves t →
+    s ≤ Path103.leaves t →
+      Path103.Tables.Code.count a b (Path103.leaves t) Path103.finalState (Path103.compile t) (u, s) =
+        Path103.evalTable t.plan Path103.finalState a b u s
+'Path103.cached_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.cap_blocks : ∀ {B : Type u_1} {α : Type u_2} {V : Type u_3} [inst : Fintype B] [DecidableEq B]
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (inc : α → Finset V) (w : B → ℕ) (g : B → α),
+  Path103.blockProfile inc w g = Path103.blockProfile inc (fun b => min 2 (w b)) g
+'Path103.cap_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.cap_sum : ∀ {B : Type u_1} [DecidableEq B] (A : Finset B) (w : B → ℕ),
+  min 2 (∑ b ∈ A, w b) = min 2 (∑ b ∈ A, min 2 (w b))
+'Path103.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.coeff_eq : ∀ (k a b : ℕ), Path103.signedCoeff k (a, b) = Path103.coeff k a b
+'Path103.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.compile_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V), Path103.compile t = t.plan.code
+'Path103.compile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.compressed_profile : ∀ {B : Type u_1} {α : Type u_2} {V : Type u_3} [inst : Fintype B] [inst_1 : DecidableEq B]
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (inc : α → Finset V) {k : ℕ} (π : Fin k → B) (g : B → α),
+  Path103.namedProfile inc (g ∘ π) = Path103.blockProfile inc (fun b => min 2 (Path103.sizes π b)) g
+'Path103.compressed_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.count_matches : ∀ {I : Type u_1} {J : Type u_2} {B : Type u_3} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : Fintype B] [inst_3 : DecidableEq B] [inst_4 : DecidableEq I] [inst_5 : DecidableEq J] (p : I → B)
+  (q : J → B),
+  (∀ (b : B), Path103.multiplicity p b = Path103.multiplicity q b) →
+    {e | ∀ (i : I), q (e i) = p i}.card = ∏ b, (Path103.multiplicity p b).factorial
+'Path103.count_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.descend : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) {α : Type u_1} (f : Fin k → α),
+  (∀ (i : Fin k), f (σ i) = f i) → ∃ g, g ∘ Path103.orbitMap σ = f
+'Path103.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.exact_division : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ),
+  ↑k.factorial ∣ Path103.fixedSum G k u s
+'Path103.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.exact_joint : ∀ {V : Type} (t : Path103.Geometry.Expr V) [inst : Fintype V] [inst_1 : DecidableEq V]
+  (G : SimpleGraph V),
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) → ∀ (k u s : ℕ), Path103.joint t k u s = Path103.unorderedCount G k u s
+'Path103.exact_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.expand_profile : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) {α : Type u_1} {V : Type u_2} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (inc : α → Finset V) (g : Path103.Slots (Path103.singles σ) (Path103.heavies σ) → α),
+  Path103.namedProfile inc (Path103.expand σ g) = Path103.blockProfile inc Path103.slotWeight g
+'Path103.expand_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.expanded_profile : ∀ {B : Type u_1} {α : Type u_2} {V : Type u_3} [inst : Fintype B] [inst_1 : DecidableEq B]
+  [inst_2 : Fintype V] [inst_3 : DecidableEq V] (inc : α → Finset V) {k : ℕ} (π : Fin k → B) (g : B → α),
+  Path103.namedProfile inc (g ∘ π) = Path103.blockProfile inc (Path103.sizes π) g
+'Path103.expanded_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.extract_cell : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ),
+  (Path103.numerator k u s (Path103.forcedCount fun p => ↑p) / ↑k.factorial).toNat = Path103.unorderedCount G k u s
+'Path103.extract_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.feasible : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Path103.singles σ + 2 * Path103.heavies σ ≤ k
+'Path103.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.filter_cell : ∀ {I : Type u_1} {α : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] (C : Finset (I → α)),
+  ∑ σ, ∑ f ∈ C, Path103.weight f σ = ↑(Finset.filter Function.Injective C).card
+'Path103.filter_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.fixed_count : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) {α : Type u_1} {V : Type u_2} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (inc : α → Finset V) [inst_2 : Fintype α] (u s : ℕ),
+  Path103.forcedCount inc (Path103.singles σ) (Path103.heavies σ) u s =
+    {f ∈ {f | Path103.namedProfile inc f = (u, s)} | ∀ (i : Fin k), f (σ i) = f i}.card
+'Path103.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.forced_bound : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (a b u s : ℕ),
+  Path103.forcedCount (fun p => ↑p) a b u s ≤ 2 ^ (Fintype.card V * (a + b))
+'Path103.forced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.formula : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ),
+  Path103.numerator k u s (Path103.forcedCount fun p => ↑p) = ↑k.factorial * ↑(Path103.unorderedCount G k u s)
+'Path103.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.graph_filter : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ),
+  Path103.fixedSum G k u s = ↑k.factorial * ↑(Path103.unorderedCount G k u s)
+'Path103.graph_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.graph_grouped : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ),
+  ∑ z ∈ Path103.types k, Path103.signedCoeff k z * ↑(Path103.forcedCount (fun p => ↑p) z.1 z.2 u s) =
+    ↑k.factorial * ↑(Path103.unorderedCount G k u s)
+'Path103.graph_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.grouped : ∀ {α : Type u_1} {V : Type u_2} [inst : Fintype V] [inst_1 : DecidableEq V] (inc : α → Finset V)
+  [inst_2 : Fintype α] (k u s : ℕ),
+  ∑ τ, ∑ f with Path103.namedProfile inc f = (u, s), Path103.weight f τ =
+    ∑ z ∈ Path103.types k, Path103.signedCoeff k z * ↑(Path103.forcedCount inc z.1 z.2 u s)
+'Path103.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.heavies_eq : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Path103.heavies σ = σ.cycleFactorsFinset.card
+'Path103.heavies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.image_fiber : ∀ {α : Type u_1} [inst : DecidableEq α] {k : ℕ} [inst_1 : Fintype α] (T : Finset α),
+  T.card = k → {f ∈ Finset.filter Function.Injective Finset.univ | Finset.image f Finset.univ = T}.card = k.factorial
+'Path103.image_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.in_types : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Path103.shape σ ∈ Path103.types k
+'Path103.in_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.io_bound : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj] (t : Path103.Geometry.Expr V),
+  Path103.Geometry.Expr.Legal G t → (∀ (x : V), x ∈ t.vertices) → Path103.ioWork G t ≤ Path103.ioCap (Fintype.card V)
+'Path103.io_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.io_poly : Path103.Meter.Poly Path103.ioCap
+'Path103.io_poly' depends on axioms: [propext]
+@Path103.joint_cell : ∀ {α : Type u_1} [DecidableEq α] [inst : Fintype α] {V : Type u_2} [inst_1 : Fintype V]
+  [inst_2 : DecidableEq V] (inc : α → Finset V) (k u s : ℕ),
+  ∑ σ, ∑ f with Path103.namedProfile inc f = (u, s), Path103.weight f σ =
+    ↑k.factorial * ↑{T | T.card = k ∧ Path103.setProfile inc T = (u, s)}.card
+'Path103.joint_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.leaves_eq : ∀ {V : Type} (t : Path103.Geometry.Expr V), Path103.leaves t = Fintype.card t.Z
+'Path103.leaves_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.one_orbit_sum : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) {α : Type u_1} {V : Type u_2} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (inc : α → Finset V) [inst_2 : Fintype α] (u s : ℕ),
+  ∑ f with Path103.namedProfile inc f = (u, s), Path103.weight f σ =
+    ↑(Equiv.Perm.sign σ) * ↑(Path103.forcedCount inc (Path103.singles σ) (Path103.heavies σ) u s)
+'Path103.one_orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.orbit_card : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)),
+  Path103.singles σ + Path103.heavies σ = Fintype.card (Path103.Orbits σ)
+'Path103.orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.orbit_onto : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Function.Surjective (Path103.orbitMap σ)
+'Path103.orbit_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.orbit_step : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (i : Fin k), Path103.orbitMap σ (σ i) = Path103.orbitMap σ i
+'Path103.orbit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.original : Path103.Original
+'Path103.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.pairing_factor : ∀ {I : Type u_1} {J : Type u_2} {A : Type u_3} {B : Type u_4} [inst : Fintype I]
+  [inst_1 : Fintype J] [inst_2 : Fintype B] [inst_3 : DecidableEq B] [inst_4 : DecidableEq I] [DecidableEq J]
+  [inst_6 : Fintype A] [inst_7 : DecidableEq A] (δ : A → B) (p : I → B) (q : J → A),
+  (∀ (b : B), Path103.multiplicity p b = Path103.multiplicity (δ ∘ q) b) →
+    (Path103.placements δ p q).card * ∏ a, (Path103.multiplicity q a).factorial =
+      ∏ b, (Path103.multiplicity p b).factorial
+'Path103.pairing_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.plan_cell : ∀ {V Z : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype Z]
+  [inst_3 : DecidableEq Z] (G : SimpleGraph V) (e : Z ≃ V) {Q : Type} [inst_4 : Fintype Q] [inst_5 : DecidableEq Q]
+  (T : Path103.Tables.Plan Q Z) (ok : Q → Bool),
+  (∀ (X : Finset Z), ok (T.run X) = true ↔ Path103.IsInducedPathSet G (Finset.map e.toEmbedding X)) →
+    ∀ (k u s : ℕ),
+      (Path103.numerator k u s (Path103.evalTable T ok) / ↑k.factorial).toNat = Path103.unorderedCount G k u s
+'Path103.plan_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.precompose_hist : ∀ {I : Type u_1} {J : Type u_2} {A : Type u_3} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq A] (q : J → A) (e : I ≃ J) (a : A), Path103.multiplicity (q ∘ ⇑e) a = Path103.multiplicity q a
+'Path103.precompose_hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.profile_image : ∀ {α : Type u_1} [inst : DecidableEq α] {k : ℕ} {V : Type u_2} [inst_1 : Fintype V]
+  [inst_2 : DecidableEq V] (inc : α → Finset V) (f : Fin k → α),
+  Function.Injective f → Path103.setProfile inc (Finset.image f Finset.univ) = Path103.namedProfile inc f
+'Path103.profile_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.profile_of_cap : ∀ {V : Type u_1} [inst : Fintype V] {x y : V → ℕ},
+  (∀ (v : V), min 2 (x v) = min 2 (y v)) → Path103.profile x = Path103.profile y
+'Path103.profile_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.pull_apply : ∀ {V Z : Type} {a b : ℕ} (G : SimpleGraph V) (e : Z ≃ V)
+  (f : Path103.Slots a b → Path103.PathSet G) (i : Path103.Slots a b),
+  Sum.elim (Path103.pull G e f).1 (Path103.pull G e f).2 i = e.finsetCongr.symm ↑(f i)
+'Path103.pull_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.pull_inj : ∀ {V Z : Type} {a b : ℕ} (G : SimpleGraph V) (e : Z ≃ V), Function.Injective (Path103.pull G e)
+'Path103.pull_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.pull_score : ∀ {V Z : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype Z]
+  [inst_3 : DecidableEq Z] {a b : ℕ} (G : SimpleGraph V) (e : Z ≃ V) (f : Path103.Slots a b → Path103.PathSet G),
+  Path103.blockProfile Subtype.val Path103.slotWeight f = Path103.Tables.score (Path103.pull G e f)
+'Path103.pull_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.quadratic_bits : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) (k u s : ℕ)
+  {A : Finset (ℕ × ℕ)},
+  k ≤ Fintype.card V → A ⊆ Path103.types k → (Path103.partialNum G k u s A).natAbs < 2 ^ (2 * Fintype.card V ^ 2 + 1)
+'Path103.quadratic_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.relabel_size : ∀ {V Z : Type} [inst : Fintype V] [inst_1 : Fintype Z] (e : Z ≃ V) (P : V → Prop)
+  [inst_2 : DecidablePred P], (Finset.filter P Finset.univ).card = {z | P (e z)}.card
+'Path103.relabel_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.repeated_edge : have inc := fun x => Finset.univ;
+have f := fun x => 0;
+have g := fun x => 0;
+Path103.namedProfile inc f = (2, 0) ∧
+  Path103.blockProfile inc (fun x => 2) g = (2, 0) ∧
+    Path103.blockProfile inc (fun x => 1) g = (2, 2) ∧ Path103.setProfile inc (Finset.image f Finset.univ) = (2, 2)
+'Path103.repeated_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.root_bridge : ∀ {V Z : Type} [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Fintype Z]
+  [inst_3 : DecidableEq Z] (G : SimpleGraph V) (e : Z ≃ V) (ok : Finset Z → Bool),
+  (∀ (X : Finset Z), ok X = true ↔ Path103.IsInducedPathSet G (Finset.map e.toEmbedding X)) →
+    ∀ (a b u s : ℕ), Path103.forcedCount (fun p => ↑p) a b u s = Path103.Tables.rootCount a b ok (u, s)
+'Path103.root_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.root_factor : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype A]
+  [inst_3 : DecidableEq A] (q : I → A),
+  {r | ∀ (a : A), Path103.multiplicity r a = Path103.multiplicity q a}.card *
+      ∏ a, (Path103.multiplicity q a).factorial =
+    (Fintype.card I).factorial
+'Path103.root_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.runAll_correct : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (t : Path103.Geometry.Expr V)
+  (G : SimpleGraph V),
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ (k u s c : ℕ),
+        ((k, u, s), c) ∈ Path103.runAll t ↔
+          k ≤ Fintype.card V ∧ u ≤ Fintype.card V ∧ s ≤ u ∧ c = Path103.unorderedCount G k u s
+'Path103.runAll_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.runCell_correct : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (t : Path103.Geometry.Expr V)
+  (G : SimpleGraph V),
+  Path103.Geometry.Expr.Legal G t →
+    (∀ (x : V), x ∈ t.vertices) →
+      ∀ (k u s : ℕ),
+        u ≤ Path103.leaves t → s ≤ Path103.leaves t → Path103.runCell t k u s = Path103.unorderedCount G k u s
+'Path103.runCell_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.same_kind : ∀ {B : Type u_1} {α : Type u_2} {V : Type u_3} [Fintype B] [inst : DecidableEq B]
+  [inst_1 : Fintype V] [inst_2 : DecidableEq V] (inc : α → Finset V) {k k' : ℕ} (π : Fin k → B) (ρ : Fin k' → B)
+  (g : B → α),
+  (∀ (b : B), min 2 (Path103.sizes π b) = min 2 (Path103.sizes ρ b)) →
+    Path103.namedProfile inc (g ∘ π) = Path103.namedProfile inc (g ∘ ρ)
+'Path103.same_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.shape_sign : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)),
+  ↑(Equiv.Perm.sign σ) = (-1) ^ (k - Path103.singles σ - Path103.heavies σ)
+'Path103.shape_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.short_iff : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (i : Fin k), Path103.short σ (Path103.orbitMap σ i) ↔ σ i = i
+'Path103.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.signed_filter : ∀ {I : Type u_1} {α : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] (f : I → α),
+  ∑ σ, Path103.weight f σ = if Function.Injective f then 1 else 0
+'Path103.signed_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.singles_eq : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), Path103.singles σ = Fintype.card { i // σ i = i }
+'Path103.singles_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.support_size : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)), σ.support.card = k - Path103.singles σ
+'Path103.support_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.total_mass : ∀ (k : ℕ), ∑ z ∈ Path103.types k, |Path103.coeff k z.1 z.2| = ↑k.factorial
+'Path103.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Path103.uniform : Path103.Contract
+'Path103.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.unordered_cell : ∀ {α : Type u_1} [inst : DecidableEq α] {k : ℕ} [Fintype α] (C : Finset (Fin k → α))
+  (families : Finset (Finset α)),
+  (∀ T ∈ families, T.card = k) →
+    (∀ (f : Fin k → α), Function.Injective f → (f ∈ C ↔ Finset.image f Finset.univ ∈ families)) →
+      ∑ σ, ∑ f ∈ C, Path103.weight f σ = ↑k.factorial * ↑families.card
+'Path103.unordered_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Path103.weight_rename : ∀ {k : ℕ} (σ : Equiv.Perm (Fin k)) (i : Path103.Slots (Path103.singles σ) (Path103.heavies σ)),
+  min 2 (Path103.sizes (Path103.orbitMap σ) ((Path103.rename σ) i)) = Path103.slotWeight i
+'Path103.weight_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
