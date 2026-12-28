@@ -1,0 +1,11 @@
+name = "PathCounts"
+defaultTargets = ["PathCounts"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "PathCounts"
+roots = ["Distinct", "Compression", "Pairing", "Graph", "Orbit", "OrbitSign", "CycleOrbit", "CycleCount", "Formula", "Bounds", "TableBridge", "TableVertices", "Relabel", "PathGeometry", "Ports", "Cut", "Join", "Transition", "Expression", "CycleRec", "CycleEval", "Counting", "TableGrid", "TableCache", "Algorithm", "Arms", "Runtime", "Input", "TableCost", "TableArithmetic", "Work", "TableWork", "CycleWork", "OuterWidths", "OuterArithmetic", "OuterLoops", "OuterBudget", "Uniform", "OuterInput", "OuterEncoding", "Result", "Control", "CycleBudget", "Audit"]

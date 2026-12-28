@@ -1,0 +1,22 @@
+direct state representatives: 108/108, live [13, 15, 14]
+pairing counts h=0..4: margin pairs 19128 live word pairs 126553
+partition inversion through k=8: 5296 partitions, 59 weights
+ordered trees n 1 distinct labelled edge sets encountered 1
+ordered trees n 2 distinct labelled edge sets encountered 2
+ordered trees n 3 distinct labelled edge sets encountered 7
+ordered trees n 4 distinct labelled edge sets encountered 36
+exhaustive expressions 157 output cells 10905 forced tables 1337 sha256 13d474ad710ca166a39f79d4429926c5d7fa1a61deeed36639a145622db671fb
+P5-two-arms cells 126 families 4944 minima 1 1
+P5-forget-both cells 126 families 4944 minima 1 1
+P5-chain cells 126 families 4944 minima 1 1
+star cells 126 families 4944 minima 2 3
+C4+isolates cells 196 families 6476 minima 4 4
+K2+isolates cells 196 families 127 minima 5 5
+two-P3 cells 196 families 2510 minima 2 2
+edgeless cells 196 families 64 minima 6 6
+K6 cells 196 families 82160 minima 3 3
+internal direct assignments 5 2 1 9 nodes 9499 assignments
+internal direct assignments 5 1 2 9 nodes 5595 assignments
+internal direct assignments 4 2 2 7 nodes 21312 assignments
+invalid cases rejected 9 decimal 5001 digits OK
+PASS

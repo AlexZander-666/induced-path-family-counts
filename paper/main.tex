@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\acc}{\mathcal A}
+\newcommand{\dist}{\mathrm{D}}
+\newcommand{\live}{\mathcal Q}
+\newcommand{\slot}{\mathsf{T}}
+\newcommand{\U}{\mathsf U}
+\newcommand{\J}{\mathsf J}
+\newcommand{\A}{\mathsf A}
+\title{Counting overlapping families of distinct induced paths\\in distance-hereditary graphs}
+\author{Bowen Zuo \quad and \quad Xiaojuan Luo\thanks{Corresponding author, \texttt{luoxj@ecust.edu.cn}.}\\[3pt]
+\small East China University of Science and Technology}
+\date{28 December 2026}
+\hypersetup{pdftitle={Counting overlapping families of distinct induced paths in distance-hereditary graphs},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a distance-hereditary graph with its binary decomposition, we count
+sets of induced paths by their size, the size of their union, and the
+number of vertices covered exactly once. We compute all entries up to
+as many paths as vertices in deterministic polynomial bit time.
+Each path runs through a six-state recognizer as a vertex set.
+A signed permutation sum removes repeated paths. After grouping cycles
+by whether their length is one or greater, the computation uses only
+two classes of labelled coordinates. A contingency table at each join
+keeps the labels consistent across the two children.
+\end{abstract}
+
+\section{The joint table}
+Let $G$ be a finite simple graph with $n\ge1$ labelled vertices.
+Write $\PP$ for the nonempty vertex sets inducing paths, including
+singletons. Both orders of a traversal give the same member of $\PP$.
+For $\FF\subseteq\PP$, put $d(v)=|\{X\in\FF:v\in X\}|$ and
+$J(d)=(|\{v:d(v)>0\}|,|\{v:d(v)=1\}|)$.
+\begin{theorem}\label{main}
+Given a distance-hereditary graph and a legal decomposition as below,
+a uniform deterministic algorithm computes
+\[
+ N_{k,u,s}=|\{\FF\subseteq\PP:|\FF|=k,\ J(d)=(u,s)\}|
+ \qquad(0\le k,u\le n,\quad 0\le s\le u)
+\]
+in time and space polynomial in the explicit input length, in the bit
+model. Members of a family may intersect.
+\end{theorem}
+
+We use the binary decomposition of Chang et al. as presented by Das and Santra~\cite[Sec.~3.1]{ds}.
+A leaf consists of one active vertex. At an internal node the children
+are disjoint and have active sets $B_L,B_R$. Operation $\U$ takes the
+disjoint union. Operation $\J$ also adds all edges between $B_L$ and
+$B_R$. Both keep $B_L\cup B_R$ active. Operation $\A$ adds the same
+edges as $\J$ but keeps only $B_L$. The leaves list the vertices
+bijectively. Components may be combined by $\U$. Every step preserves
+the subgraphs induced on both children. An inactive vertex never
+acquires another neighbour.
+
+\paragraph{Scope.}
+Das and Santra~\cite[Lemmas 1--3, Theorem 7 and Corollary 8]{ds}
+describe the interface and solve the minimum cover and partition problems.
+Here $\sum_s N_{k,n,s}$ counts covers and $N_{k,n,n}$ counts partitions.
+The least nonzero $k$ in each sequence gives the corresponding minimum:
+singletons suffice, and removing copies of a path preserves coverage.
+On this graph class an induced path is shortest by distance heredity,
+and a shortest path has no chord. We claim no new optimization result.
+
+Rao~\cite[Theorem 9]{rao} gives feasible part counts for fixed monadic
+second-order properties. Ganian, Hlin\v en\'y and Obdr\v z\'alek~\cite[Sec.~7.1]{gho}
+also describe counting such partitions. Each decomposition cut has
+binary rank at most one, since its cross adjacency is the outer product
+of two indicator vectors. The predicate on one part is expressible
+using vertex sets: it is a singleton, or connected with two vertices of
+degree one and all others of degree two. Thus the disjoint full-cover
+case has a general precedent. Assigning each covered vertex to one
+witness path does not preserve multiplicity: for the two edges of a
+three-vertex path the middle vertex has two possible owners. The
+diversity algorithm of Drabik and Masa\v r\'ik~\cite[Corollary 1.5]{div}
+includes the number of solutions in its parameter. Our target is the
+full joint table for varying $k$.
+
+\section{A deterministic state for one subset}
+At a node mark the selected active vertices. A port is a nonempty
+induced path with exactly one mark, at an endpoint. A singleton is
+its own endpoint. Give each selected subset exactly one state:
+$E$ for empty, $S$ for a singleton port, $P$ for a longer port,
+$D$ for exactly two connected components both of which are ports,
+$F$ for any other nonempty path, and $X$ for everything else.
+The two components in $D$ are unordered. Accept $\acc=\{S,P,F\}$.
+
+\begin{lemma}
+For each operation the parent state is a function $\delta$ of the
+child states. Each string below lists the outputs for right states
+$E,S,P,D,F,X$, in that order.
+\end{lemma}
+\begin{center}
+\begin{tabular}{c*{3}{c}}
+\toprule
+Left & $\U$ & $\J$ & $\A$ \\
+\midrule
+$E$ & ESPDFX & ESPDFX & EFFXFX \\
+$S$ & SDDXXX & SFFFXX & SPPFXX \\
+$P$ & PDDXXX & PFFXXX & PFFXXX \\
+$D$ & DXXXXX & DFXXXX & DFXXXX \\
+$F$ & FXXXXX & FXXXXX & FXXXXX \\
+$X$ & XXXXXX & XXXXXX & XXXXXX \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+An empty right side preserves the left state. An empty left side
+preserves the right state except under $\A$, which erases every right
+mark. A nonempty path then has state $F$ and every other nonempty
+selection dies.
+
+Suppose both sides are nonempty. Without a selected cross edge the
+only live possibility is two ports. This occurs precisely under $\U$
+with a port on each side: under the other operations a side without
+a selected mark cannot furnish a marked component.
+With cross edges, all old marks lie in one component and every new mark
+is an old mark, so $D$ is impossible. For a path there can be at most
+two marks on either side by the degree bound. Two on each side would
+give a four-cycle.
+
+One mark on each side gives a single cross edge. Deleting it from
+a path leaves a port on each side, and every such pair joins to a path.
+Operation $\J$ retains both marks. Under $\A$ the left mark remains an
+endpoint exactly when the left port was a singleton.
+With two marks on one side and one on the other, the latter vertex
+uses both of its incident path edges to cross. Its side must therefore
+be a singleton. Removing the vertex leaves two nonadjacent arms, each
+a port. Conversely joining $S$ to $D$ gives a path. The retained marks
+are either multiple or a single internal vertex, giving $F$.
+This accounts for every live outcome and makes $X$ absorbing.
+\end{proof}
+The leaf states are $E$ and $S$. By induction each vertex subset
+has one run, accepted at the root exactly when it belongs to $\PP$.
+There is no optional closing step.
+
+\section{Removing repetitions}
+Use $k$ labelled positions, temporarily allowing repetitions. For a
+partition of the positions require the assignment to be constant on
+each block. Different blocks may still coincide. If the partition has
+$a$ singleton and $b$ larger blocks, let $T_{a,b}(u,s)$ count these
+assignments in the specified cell. Each block has its own name.
+Indeed, a vertex belonging to the paths of $i$ singletons and $j$
+larger blocks is covered iff $i+j>0$ and covered once iff $i=1,j=0$.
+Bijections within each class of names therefore preserve the cell.
+Both tests depend only on block lengths capped at two.
+
+Let $d(m,b)$ count fixed-point-free permutations of $m$ objects
+having $b$ cycles. Then
+\begin{equation}\label{invert}
+ k!N_{k,u,s}=\sum_{a+2b\le k}\binom ka (-1)^{k-a-b}d(k-a,b)T_{a,b}(u,s),
+ \qquad a,b\ge0 .
+\end{equation}
+For each tuple $f$ in the cell sum the signs of permutations $\sigma$
+satisfying $f\circ\sigma=f$. An injection contributes one. Otherwise
+left multiplication by a transposition of two equal positions pairs
+terms of opposite signs without changing the tuple. Every surviving
+unordered family has $k!$ orders. Summing first over permutations,
+the cycles are exactly the forced blocks. Choosing the fixed points
+and using the sign of a cycle proves~\eqref{invert}. In particular
+the sign and number of permutations use actual cycle lengths. For
+$m=6,b=2$, the types $(2,4)$ and $(3,3)$ contribute $15\cdot6$
+and $10\cdot4$, respectively.
+
+Initialize $d(0,0)=1$, with other empty or infeasible entries zero.
+For $m\ge2$, $b\ge1$ use
+\begin{equation}\label{cycle}
+ d(m,b)=(m-1)\big(d(m-2,b-1)+d(m-1,b)\big).
+\end{equation}
+A specified object either belongs to a transposition with one of
+$m-1$ partners, or can be deleted from a longer cycle without creating
+a fixed point. In the second case insert it after any remaining object
+to invert deletion. These cases are disjoint.
+
+\section{Keeping the same labels on both sides}
+For each pair $a+2b\le n$ run a dynamic program. Each coordinate
+chooses a subset of the current vertices, possibly empty. Keep
+$\live=\{E,S,P,D,F\}$, since a dead coordinate cannot recover.
+For a histogram $p$ put $p!=\prod_i p_i!$ and $|p|=\sum_i p_i$.
+Let $L_t(p,q;u,s)$ count assignments for \emph{one specified pair
+of state words} with histograms $p,q$ of sizes $a,b$ at node $t$.
+Permuting the coordinate labels separately in each class maps one
+such pair to any other with the same histograms and preserves both
+statistics. At a leaf only $E,S$ occur. If $i,j$ positions are $S$
+in the two classes, the unique assignment contributes one at
+$(\ind_{i+j>0},\ind_{i=1,\ j=0})$.
+
+For one class form the matrix $M$ in which $M_{ij}$ counts labels
+having state $i$ on the left and $j$ on the right. Forbid cells with
+$\delta(i,j)=X$. Let $r(M),c(M)$ be its margins and put
+\[
+ p(M)_v=\sum_{\delta(i,j)=v} M_{ij},\qquad
+ m(M)=\frac{p(M)!}{\prod_{i,j}M_{ij}!}.
+\]
+For a given parent word, its labels of state $v$ must be distributed
+over the cells mapping to $v$. The product of these multinomial
+counts is exactly $m(M)$. In particular it is insufficient to know
+just the two margins. For example, under $\U$ use two child words
+with one $E$ and one $S$ each. Aligning the $S$ positions produces
+one $E$ and one $D$, whereas opposite positions produce two $S$.
+
+With matrices $M,H$ for the two classes, sum over
+$p(M)=p,\ p(H)=q$ and $u_1+u_2=u,\ s_1+s_2=s$:
+\begin{equation}\label{combine}
+ L_t(p,q;u,s)=\sum m(M)m(H)
+ L_L(r(M),r(H);u_1,s_1)L_R(c(M),c(H);u_2,s_2).
+\end{equation}
+After the labels have been assigned to cells, take unions of the
+corresponding subsets. Scores add since the two vertex sets are
+disjoint. Conversely restriction by label to each side recovers both
+child assignments, the two matrices and every label placement.
+Coincident subsets do not affect this inverse. This proves the
+recurrence by induction. At the root sum over $p,q$ supported on
+$\acc$, of the prescribed sizes:
+\begin{equation}\label{root}
+ T_{a,b}(u,s)=\sum_{p,q}\frac{a!b!}{p!\,q!}\,L_{\rm root}(p,q;u,s).
+\end{equation}
+Only here do we count all state words. The recognizer accepts
+precisely the nonempty path sets. Substituting~\eqref{root}
+into~\eqref{invert} gives the required table.
+
+\section{Bit complexity and boundary cases}
+Precompute factorials, binomial coefficients and~\eqref{cycle}
+up to $n$. There are at most $(n+1)^2$ pairs of block counts and
+$2n-1$ nodes. Each histogram has at most $(n+1)^4$ choices because
+its sum is fixed. For four child histograms there are thus at most
+$(n+1)^{16}$ choices. Given both margins, the numbers of legal matrix
+cells with two nonempty states for $\U,\J,\A$ are $4,6,6$.
+For $\A$, column $D$ must be filled entirely by $(S,D)$.
+Enumerate the remaining interior counts from $0$ to $n$. The
+margins then force every entry in row or column $E$, with $(E,E)$
+filled last. Reject forbidden cells, inconsistent or negative
+remainders. Each legal matrix appears exactly once. The two matrices
+cost at most $(n+1)^{12}$ trials per pair of margins for both classes.
+There are at most $(n+1)^4$ pairs of child scores. Thus the
+five-live-state implementation needs $O((n+1)^{35})$ arithmetic
+operations and indexed accesses. The bound is conservative and refers to the indicated arithmetic model.
+
+For $h=a+b$, a node with $v$ vertices has at most $2^{hv}$
+assignments. All completed terms and partial sums in~\eqref{combine}
+and~\eqref{root} count disjoint choices. Factorial products per
+class are at most $n!$, as is each derangement count. Before division,
+a constant number of extra factorial factors adds only
+$O(n\log(n+1))$ bits. The absolute coefficient sum in~\eqref{invert}
+is $k!$, since the classes partition all permutations and each class
+has one sign. Every partial numerator is bounded in magnitude by
+$k!2^{nk}$. Hence all intermediate integers fit in
+$O(n^2+n\log(n+1)+1)$ bits. Both multinomial divisions and the final
+division are exact by the counting arguments above.
+
+Binary arithmetic, including long division, has polynomial cost on
+these integers. A dense array or deterministic linear search suffices
+for the tables. Relabelling by a bijection, verifying the given joins,
+and writing all $(n+1)^2(n+2)/2$ counts, including zeros, cost polynomial
+bit time. The proof does not depend on an average-case dictionary
+bound. This proves Theorem~\ref{main}.
+
+The empty pair of words has one placement at every node. Thus
+$N_{0,0,0}=1$, with all other $k=0$ cells zero. For $k>0$ we have
+$u>0$. An edgeless graph has only $N_{k,k,k}=\binom nk$ nonzero.
+No accepted path crosses between disconnected components.
+On a single edge, allowing its repetition would incorrectly raise
+$N_{2,2,0}$ from zero to one. If distinct blocks were forbidden to
+coincide before inversion, the same cell would instead have signed
+numerator $-1$. On a three-vertex path, $N_{2,3,2}=4$: the two edges
+form one family and the whole path paired with a singleton gives three.
+
+\paragraph{A direct six-state implementation.}
+For an independent implementation of the same recurrence, retain
+$X$ throughout, discard it at the root and use all six states.
+For each output cell and each pair $(a,b)$, store the child values
+once per node, indexed by the two histograms and a score. A class
+of size $h$ uses the grid $\{0,\ldots,h\}^6$, filtered by its total.
+Enumerate its $6\times6$ matrices over the same range, keeping exactly
+those of total $h$ with the requested parent projection. Distributing
+the labels of each parent state proves that every such matrix is
+realizable. Row and column sums give the lookup keys directly.
+A pair of child scores adding to the target stays in the box
+$[0,n]^2$. No step of this implementation constructs a state word.
+
+To make the cost convention precise, write $x=n+1$. There are at
+most $x^{14}$ cache rows, $x^{36}$ matrix candidates per class
+and $x^4$ score pairs per matrix pair before filtering. Scanning
+both entire child caches per lookup gives at most $2nx^{104}$
+row visits per call, plus at most $x^{26}$ at the root. There are
+at most $x^5$ calls. For grid construction we allow pairwise comparisons
+of candidate records. A grid of $c$ records of length $r$ is charged
+$c+cr+c^2(r+1)$ field visits; projection and filtering are extra.
+All arities are fixed. A pair of matrices occupies 72 fields, with
+room for histograms, scores and temporary fields in 128 positions.
+At one charged visit we allow two loops over these positions and
+up to $n+1$ arithmetic steps per field pair, enough to form projections,
+test equality, multiply factorials from scratch and divide. Candidates
+are filtered for total size before factorials are formed.
+
+With $w=2(n+2)^2+5$ bits including sign, the outer arithmetic uses
+the conservative price $64w^2$ per operation, allowing binary scans
+and school multiplication and division. The inner tariff uses $n+6$
+in place of $n$ to include sums of unfiltered fields. A scan of an
+explicit adjacency grid suffices for each optional input check.
+The resulting fixed polynomial is given compositionally in
+\texttt{Meter.polynomial} and \texttt{ioCap}. These prices refer to
+the stated arithmetic and traversal model. A serial tape simulation
+may add a polynomial factor. No claim about compiled instruction
+counts is needed.
+
+\paragraph{Implementation.}
+The companion Python implementation uses bottom-up node indices,
+two sparse tables of labelled-state counts at a join, and integer
+arithmetic. The Lean development treats the six states uniformly,
+including the absorbing state; any term with a dead child gives a
+dead parent coordinate and cannot contribute to an accepted root.
+Its mathematical recurrence and the five-state implementation are
+distinguished in the verification record.
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated
+the work. Xiaojuan Luo supervised the research direction. AI assisted
+with code writing and related tasks.
+
+\begin{thebibliography}{9}
+\bibitem{ds} G.~K. Das and K. Santra.
+Induced and Isometric Path Cover and Partition on Distance-Hereditary
+and Chain Graphs. \href{https://arxiv.org/abs/2612.04442v1}{arXiv:2612.04442v1}, 2026.
+\bibitem{rao} M. Rao.
+\href{https://perso.ens-lyon.fr/michael.rao/publi/msolpart.ps}{MSOL partitioning
+problems on graphs of bounded treewidth and clique-width}.
+Theoretical Computer Science 377 (2007), 260--267.
+\bibitem{gho} R. Ganian, P. Hlin\v en\'y and J. Obdr\v z\'alek.
+\href{https://www.fi.muni.cz/~xobdrzal/preprints/ejc12-preprint.pdf}{Unified Approach
+to Polynomial Algorithms on Graphs of Bounded (bi-)Rank-width}, author preprint.
+\bibitem{div} K. Drabik and T. Masa\v r\'ik.
+Finding Diverse Solutions Parameterized by Cliquewidth.
+\href{https://arxiv.org/abs/2405.20931v2}{arXiv:2405.20931v2}, 2025.
+\end{thebibliography}
+\end{document}

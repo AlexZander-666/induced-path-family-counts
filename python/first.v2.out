@@ -1,0 +1,38 @@
+U live cells 13 rows/cols ESPDFX
+E ESPDFX
+S SDDXXX
+P PDDXXX
+D DXXXXX
+F FXXXXX
+X XXXXXX
+J live cells 15 rows/cols ESPDFX
+E ESPDFX
+S SFFFXX
+P PFFXXX
+D DFXXXX
+F FXXXXX
+X XXXXXX
+A live cells 14 rows/cols ESPDFX
+E EFFXFX
+S SPPFXX
+P PFFXXX
+D DFXXXX
+F FXXXXX
+X XXXXXX
+P3 full F overlap (3, 2) distinct pairs [((2, 1), 4), ((2, 2), 3), ((3, 1), 2), ((3, 2), 4), ((3, 3), 2)]
+K3 full X overlap (3, 2) distinct pairs [((2, 1), 6), ((2, 2), 3), ((3, 2), 3), ((3, 3), 3)]
+K2 distinct/repetition at (2,0) 0 1
+margins ES ES all label counts [('EF', 2), ('SS', 2)]
+margins ESS EES all label counts [('EFS', 6), ('SSS', 3)]
+one singleton in 3 levels: unique vs optional closures 1 3
+forget right S/D with empty left: F/X; D with selected centre: F
+heavy (2, 3) [((1, 0), 6), ((2, 0), 35), ((3, 0), 8)]
+heavy (3, 2) [((1, 0), 6), ((2, 0), 35), ((3, 0), 8)]
+heavy (2, 4) [((1, 0), 6), ((2, 0), 35), ((3, 0), 8)]
+heavy (3, 3) [((1, 0), 6), ((2, 0), 35), ((3, 0), 8)]
+premature distinct at (2,0) 34 vs 35
+type / occurrences / mu / total (2, 3) 10 -2 -20
+type / occurrences / mu / total (2, 4) 15 6 90
+type / occurrences / mu / total (3, 3) 10 4 40
+ordered K2 cell actual and premature deletion: 0 -1
+controls OK
