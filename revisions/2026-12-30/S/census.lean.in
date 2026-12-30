@@ -1,0 +1,33 @@
+import Audit
+import AuditFive
+import Unified103
+import ExamplesCycles103
+import ExamplesWords103
+import Lean
+
+open Lean
+set_option maxHeartbeats 12000000 in
+run_cmd do
+  Lean.Elab.Command.liftTermElabM do
+    let env ← getEnv
+    let targets : Array String := #TARGETS
+    let names := env.header.moduleNames
+    for mod in names, d in env.header.moduleData do
+      let key := mod.toString
+      let imports := d.imports.map (fun i => i.module.toString)
+      IO.println (Json.arr #[toJson "module",toJson key,toJson d.constants.size,toJson imports]).compress
+      if targets.contains key then
+        for c in d.constants do
+          let axs ← collectAxioms c.name
+          let ty ← Meta.ppExpr c.type
+          let tag := match c with
+            | .axiomInfo _ => "axiom"
+            | .defnInfo _ => "def"
+            | .thmInfo _ => "theorem"
+            | .opaqueInfo _ => "opaque"
+            | .quotInfo _ => "quot"
+            | .inductInfo _ => "inductive"
+            | .ctorInfo _ => "constructor"
+            | .recInfo _ => "recursor"
+          IO.println (Json.arr #[toJson "constant",toJson key,toJson c.name.toString,toJson tag,toJson c.isUnsafe,toJson c.isPartial,
+            toJson ty.pretty,toJson (toString c.type),toJson (axs.map (fun a => a.toString))]).compress

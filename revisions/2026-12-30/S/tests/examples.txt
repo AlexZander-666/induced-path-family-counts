@@ -1,0 +1,11 @@
+import ExamplesWords103
+import ExamplesCycles103
+open Path103 Path103.Geometry Path103.Five Path103.Tables Path103.Examples Finset
+open scoped Classical
+example : histFact (project (tr .U) twiceXE) / mf twiceXE = 1 := by decide
+example : unorderedCount path 2 3 2 = 8 := by rw [path_counts.2.2.1]; decide
+example : T edge 2 0 2 0 = 0 := by rw [cancellation.1]; decide
+example : (classSix {3,3}).card = 80 := by rw [sizes_six.2.1]; decide
+example : unorderedCount (⊥ : SimpleGraph (Fin 1)) 1 1 0 = 1 := by
+  rw [edgeless (G := (⊥ : SimpleGraph (Fin 1))) (by intro v w; simp)]
+  decide

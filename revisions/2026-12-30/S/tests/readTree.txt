@@ -1,0 +1,24 @@
+import Witness103
+open Path103 Path103.Tree Path103.Geometry Path103.Five
+#check distances
+#check prune
+#check insert_rule
+#check available
+#check named
+#check same_sets
+#check same_cells
+#check all_iso
+#check order_control
+#check shortcut_control
+#check supplied_iff
+#check check_exact
+#check Binary.binary_contract
+#check Binary.success_iff
+variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+example (h : DH G) (p : 0 < Fintype.card V) :
+    ∃ d : Expr V, Supplied G d ∧ d.nodes = 2 * Fintype.card V - 1 := available h p
+example (h : DH G) (X : Finset V) :
+    IsometricSet G X ↔ IsInducedPathSet G X := ⟨shortest_induced,induced_shortest h⟩
+example [DecidableRel G.Adj] (h : DH G) (d : Expr V) (hd : Supplied G d) (k u s c : ℕ) :
+    ((k,u,s),c) ∈ output d ↔ k ≤ Fintype.card V ∧ u ≤ Fintype.card V ∧ s ≤ u ∧
+      c = count (IsometricSet G) k u s := all_iso h hd k u s c

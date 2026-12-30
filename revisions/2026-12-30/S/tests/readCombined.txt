@@ -1,0 +1,24 @@
+import Audit
+import AuditFive
+import Unified103
+import ExamplesWords103
+import ExamplesCycles103
+open Path103 Path103.Geometry Path103.Five Path103.Tables Path103.Examples
+open scoped Classical
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (d : Expr V) (h : Supplied G d)
+    (he : ∀ v w, ¬ G.Adj v w) (k u s c : ℕ) :
+    ((k,u,s),c) ∈ runAll d ↔ k ≤ Fintype.card V ∧ u ≤ Fintype.card V ∧ s ≤ u ∧
+      c = (if u = k ∧ s = k then (Fintype.card V).choose k else 0) := by
+  rw [← output_eq d, (indexed_contract h).2.1 k u s c, edgeless he]
+example : ((2,2,0),0) ∈ runAll edgeTree ∧
+    ((2,3,2),4) ∈ runAll pathTree ∧ ((2,3,3),2) ∈ runAll pathTree := by
+  rw [← output_eq edgeTree, ← output_eq pathTree]
+  exact ⟨table_readback.2.2.1, table_readback.2.2.2.2.2⟩
+example : histFact (project (tr .U) twiceXE) = 2 ∧ hf (project (tr .U) twiceXE) = 1 ∧
+    histFact twiceXE = 2 ∧ mf twiceXE = 1 := by decide
+#check @Path103.Full.same_input
+#check @Path103.Examples.edgeless_support
+#check @Path103.Examples.same_margins
+#check @Path103.Examples.denominator_minimal
+#check @Path103.Examples.class_split

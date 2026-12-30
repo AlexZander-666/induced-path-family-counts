@@ -1,0 +1,21 @@
+import BitsTrace
+open Path103 Path103.Five Path103.Geometry Path103.Tables Path103.Five.BitsCost
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (d : Expr V) (h : Supplied G d) (B K : ℕ) (hb : Fintype.card V ≤ B) :
+    Meter.Poly (timeMax K) ∧ Meter.Poly spaceMax ∧
+    (priced K B G d).1 = some (output d) ∧ (priced K B G d).2 ≤ timeMax K B ∧
+    peak B d ≤ spaceMax B ∧ (∀ k u s c : ℕ, ((k,u,s),c) ∈ output d ↔
+      k ≤ Fintype.card V ∧ u ≤ Fintype.card V ∧ s ≤ u ∧ c = unorderedCount G k u s) := by
+  have z := indexed K h hb
+  exact ⟨z.1,z.2.1,z.2.2.1,z.2.2.2.2.1,z.2.2.2.2.2.1,z.2.2.2.1⟩
+example : Fintype.card BitsFrame.Stream = 128 ∧ Fintype.card BitsFrame.Buffered = 129 :=
+  BitsFrame.frame_size
+example : BitsStore.put 0 4096 = BitsStore.put 0 0 := by decide
+example : Outer.word (1+6) = 167 := by decide
+example : (BitsWidths.Names.compare [true,false] [true]).1 = false := by decide
+example : (BitsWidths.Names.compare [] []).1 = true := by decide
+example : BitsAccess.eqBits (n := 0) (fun (x : BitsStore.W 0) (_ : Unit) => x)
+    (BitsStore.put 0 0) (BitsStore.put 0 2048) [((),⟨11,by decide⟩)] = (false,1) := by decide
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (d : Expr V) (h : Supplied G d) (B K : ℕ) (hb : Fintype.card V ≤ B) :
+    front G d B + BitsTrace.work K d ≤ timeMax K B := BitsTrace.total h hb K

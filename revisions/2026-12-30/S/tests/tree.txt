@@ -1,0 +1,6 @@
+import Witness103
+open Path103 Path103.Geometry Path103.Five.Binary
+example :
+    let G := graph (n := 3) (fun i _ => decide (i = 0))
+    Expr.checkInput G (.node .J (.node .A (.leaf 1) (.leaf 0)) (.leaf 2)) = true := by
+  decide

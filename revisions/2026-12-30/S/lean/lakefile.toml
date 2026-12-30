@@ -1,0 +1,11 @@
+name = "PathCounts"
+defaultTargets = ["PathCounts"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "PathCounts"
+roots = ["Distinct", "CycleOrbit", "Pairing", "Compression", "CycleCount", "Control", "Graph", "TableBridge", "CycleRec", "Orbit", "PathGeometry", "TableVertices", "CycleEval", "OrbitSign", "Ports", "TableGrid", "CycleWork", "Formula", "Cut", "TableCache", "CycleBudget", "Bounds", "Relabel", "ExamplesCycles103", "Join", "TableCost", "Transition", "TableArithmetic", "Arms", "Expression", "TableWork", "Counting", "Runtime", "Algorithm", "Input", "OuterWidths", "Work", "OuterArithmetic", "OuterLoops", "OuterBudget", "OuterInput", "Uniform", "OuterEncoding", "Result", "Audit", "Margins", "Forward", "FiveOutput", "Decomposition", "FiveVisits", "Families", "NamedInput", "ExamplesPairs103", "Metric103", "Refinement", "ExamplesPath103", "Gate103", "AuditFive", "BitsFrame", "BitsStore", "ExamplesBoundary103", "Prune103", "BitsCost", "BitsStream", "BitsWidths", "ExamplesWords103", "Build103", "BitsContract", "Witness103", "BitsAccess", "BitsTrace", "Unified103"]

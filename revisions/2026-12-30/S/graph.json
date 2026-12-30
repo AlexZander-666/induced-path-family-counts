@@ -1,0 +1,351 @@
+{
+  "external": [
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Combinatorics.Derangements.Finite",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Data.Finset.Sum",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.Fintype.Sum",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.GroupTheory.Perm.Centralizer",
+    "Mathlib.GroupTheory.Perm.Cycle.Basic",
+    "Mathlib.GroupTheory.Perm.Cycle.Type",
+    "Mathlib.GroupTheory.Perm.Sign",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "local": {
+    "Algorithm": [
+      "Counting",
+      "TableCache"
+    ],
+    "Arms": [
+      "Transition"
+    ],
+    "Audit": [
+      "Result",
+      "Uniform",
+      "OuterInput",
+      "Control",
+      "Algorithm",
+      "Input",
+      "TableCost",
+      "CycleBudget"
+    ],
+    "AuditFive": [
+      "Refinement"
+    ],
+    "BitsAccess": [
+      "BitsStream",
+      "BitsContract"
+    ],
+    "BitsContract": [
+      "BitsWidths",
+      "BitsCost"
+    ],
+    "BitsCost": [
+      "BitsStore",
+      "BitsFrame"
+    ],
+    "BitsFrame": [
+      "Refinement"
+    ],
+    "BitsStore": [
+      "Refinement"
+    ],
+    "BitsStream": [
+      "BitsStore"
+    ],
+    "BitsTrace": [
+      "BitsAccess"
+    ],
+    "BitsWidths": [
+      "BitsStore",
+      "BitsFrame"
+    ],
+    "Bounds": [
+      "Formula"
+    ],
+    "Build103": [
+      "Prune103"
+    ],
+    "Compression": [
+      "Distinct"
+    ],
+    "Control": [
+      "Compression"
+    ],
+    "Counting": [
+      "Bounds",
+      "Relabel",
+      "Expression",
+      "CycleEval"
+    ],
+    "Cut": [
+      "Ports"
+    ],
+    "CycleBudget": [
+      "CycleWork"
+    ],
+    "CycleCount": [
+      "CycleOrbit"
+    ],
+    "CycleEval": [
+      "CycleRec"
+    ],
+    "CycleOrbit": [],
+    "CycleRec": [
+      "CycleCount"
+    ],
+    "CycleWork": [
+      "CycleEval"
+    ],
+    "Decomposition": [
+      "FiveOutput"
+    ],
+    "Distinct": [],
+    "ExamplesBoundary103": [
+      "Families",
+      "Refinement"
+    ],
+    "ExamplesCycles103": [
+      "CycleEval",
+      "Formula"
+    ],
+    "ExamplesPairs103": [
+      "Families"
+    ],
+    "ExamplesPath103": [
+      "ExamplesPairs103"
+    ],
+    "ExamplesWords103": [
+      "ExamplesBoundary103",
+      "ExamplesPath103"
+    ],
+    "Expression": [
+      "Transition",
+      "TableVertices"
+    ],
+    "Families": [
+      "FiveVisits"
+    ],
+    "FiveOutput": [
+      "Forward"
+    ],
+    "FiveVisits": [
+      "Decomposition"
+    ],
+    "Formula": [
+      "OrbitSign",
+      "CycleCount"
+    ],
+    "Forward": [
+      "Margins"
+    ],
+    "Gate103": [
+      "Metric103"
+    ],
+    "Graph": [
+      "Compression",
+      "Pairing"
+    ],
+    "Input": [
+      "Runtime"
+    ],
+    "Join": [
+      "Cut"
+    ],
+    "Margins": [
+      "Result",
+      "TableArithmetic"
+    ],
+    "Metric103": [
+      "NamedInput"
+    ],
+    "NamedInput": [
+      "FiveVisits"
+    ],
+    "Orbit": [
+      "Graph"
+    ],
+    "OrbitSign": [
+      "Orbit"
+    ],
+    "OuterArithmetic": [
+      "OuterWidths"
+    ],
+    "OuterBudget": [
+      "OuterLoops"
+    ],
+    "OuterEncoding": [
+      "OuterInput"
+    ],
+    "OuterInput": [
+      "OuterBudget",
+      "Input"
+    ],
+    "OuterLoops": [
+      "OuterArithmetic"
+    ],
+    "OuterWidths": [
+      "Algorithm",
+      "CycleWork"
+    ],
+    "Pairing": [],
+    "PathGeometry": [
+      "Graph"
+    ],
+    "Ports": [
+      "PathGeometry"
+    ],
+    "Prune103": [
+      "Gate103"
+    ],
+    "Refinement": [
+      "Families",
+      "NamedInput"
+    ],
+    "Relabel": [
+      "Formula",
+      "TableVertices"
+    ],
+    "Result": [
+      "Uniform",
+      "OuterEncoding"
+    ],
+    "Runtime": [
+      "Expression",
+      "Arms"
+    ],
+    "TableArithmetic": [
+      "TableCost"
+    ],
+    "TableBridge": [
+      "Pairing",
+      "Compression"
+    ],
+    "TableCache": [
+      "TableGrid"
+    ],
+    "TableCost": [
+      "TableCache"
+    ],
+    "TableGrid": [
+      "TableVertices"
+    ],
+    "TableVertices": [
+      "TableBridge"
+    ],
+    "TableWork": [
+      "TableArithmetic"
+    ],
+    "Transition": [
+      "Join"
+    ],
+    "Unified103": [
+      "BitsTrace",
+      "Witness103"
+    ],
+    "Uniform": [
+      "Work",
+      "TableWork",
+      "OuterBudget"
+    ],
+    "Witness103": [
+      "Build103"
+    ],
+    "Work": [
+      "Algorithm",
+      "Input",
+      "TableCost",
+      "TableArithmetic"
+    ]
+  },
+  "order": [
+    "Distinct",
+    "CycleOrbit",
+    "Pairing",
+    "Compression",
+    "CycleCount",
+    "Control",
+    "Graph",
+    "TableBridge",
+    "CycleRec",
+    "Orbit",
+    "PathGeometry",
+    "TableVertices",
+    "CycleEval",
+    "OrbitSign",
+    "Ports",
+    "TableGrid",
+    "CycleWork",
+    "Formula",
+    "Cut",
+    "TableCache",
+    "CycleBudget",
+    "Bounds",
+    "Relabel",
+    "ExamplesCycles103",
+    "Join",
+    "TableCost",
+    "Transition",
+    "TableArithmetic",
+    "Arms",
+    "Expression",
+    "TableWork",
+    "Counting",
+    "Runtime",
+    "Algorithm",
+    "Input",
+    "OuterWidths",
+    "Work",
+    "OuterArithmetic",
+    "OuterLoops",
+    "OuterBudget",
+    "OuterInput",
+    "Uniform",
+    "OuterEncoding",
+    "Result",
+    "Audit",
+    "Margins",
+    "Forward",
+    "FiveOutput",
+    "Decomposition",
+    "FiveVisits",
+    "Families",
+    "NamedInput",
+    "ExamplesPairs103",
+    "Metric103",
+    "Refinement",
+    "ExamplesPath103",
+    "Gate103",
+    "AuditFive",
+    "BitsFrame",
+    "BitsStore",
+    "ExamplesBoundary103",
+    "Prune103",
+    "BitsCost",
+    "BitsStream",
+    "BitsWidths",
+    "ExamplesWords103",
+    "Build103",
+    "BitsContract",
+    "Witness103",
+    "BitsAccess",
+    "BitsTrace",
+    "Unified103"
+  ],
+  "roots": [
+    "Audit",
+    "AuditFive",
+    "ExamplesCycles103",
+    "ExamplesWords103",
+    "Unified103"
+  ]
+}

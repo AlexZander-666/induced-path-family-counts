@@ -1,0 +1,7 @@
+import BitsAccess
+open Path103 Path103.Five
+example : 72 + 14 + 28 + 15 ≤ 128 := by decide
+example : (BitsStore.put 0 4096).toNat = 4096 := by decide
+example : Outer.word (1+6) ≤ 128 := by decide
+example : BitsAccess.eqBits (n := 0) (fun (x : BitsStore.W 0) (_ : Unit) => x)
+    (BitsStore.put 0 0) (BitsStore.put 0 2048) [] = (false,0) := by decide

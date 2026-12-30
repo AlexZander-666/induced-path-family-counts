@@ -1,0 +1,15 @@
+import AuditFive
+open Path103 Path103.Five Path103.Geometry
+example {V : Type} (d : Expr V) : output d = runAll d := output_eq d
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (d : Expr V) :
+    (Expr.checkInput G d = true ↔ Function.Bijective d.label ∧
+      ∀ i j, G.Adj (d.label i) (d.label j) ↔ edges d i j) := check_exact
+example {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (d : Expr V) (h : Supplied G d) (k u s c : ℕ) :
+    ((k,u,s),c) ∈ output d ↔ k ≤ Fintype.card V ∧ u ≤ Fintype.card V ∧ s ≤ u ∧
+       c = unorderedCount G k u s := (indexed_contract h).2.1 k u s c
+#check @Path103.Five.Binary.success_iff
+#print axioms Path103.Five.Binary.binary_contract
+#print axioms Path103.Five.indexed_contract
+#print axioms Path103.Five.minima

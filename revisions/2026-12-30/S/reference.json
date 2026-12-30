@@ -1,0 +1,14 @@
+{
+  "article": {
+    "main.bbl": "3b6d8c0c2a0ca968c51f34a54553c6f89fa636bbfa61378dff5ef01302bb63fc",
+    "main.pdf": "f5a33338ca9fdfb3ba17f134299c836c73fe6d805893e9452994757d4daad6b8",
+    "main.tex": "9c2d02e37c70ca620475f0bcd43d8df7ad01e4a33cf9c61ccd11f3a39ffbf7f2",
+    "references.bib": "fc0fe5bd637c2b96129dce658b539db002fa621ff090b926bd57f4d262be80d4"
+  },
+  "base": "2a96f42b1ea71cdecf0b5acfd632032a8504f7f0",
+  "compiler": {
+    "lean": "79fb1d26fa5a39385d59fdc48a711a14b0710ca6480271acce99b4d177cea085",
+    "leanchecker": "ff0394605f58d1a1625c786083eb03c7cf7e7401b7c1b557e6724cc15543826e"
+  },
+  "inventory": "5664cf12d59fff726e45dbbed7faeb17b6d74c945b6352d9b93969ed50618126"
+}

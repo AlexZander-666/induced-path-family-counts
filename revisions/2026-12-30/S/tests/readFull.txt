@@ -1,0 +1,10 @@
+import Unified103
+open Path103 Path103.Full
+#check @same_input
+#check @row_fields
+#check @scratch
+#check @projection
+#print axioms Path103.Full.same_input
+#print axioms Path103.Full.row_fields
+#print axioms Path103.Full.scratch
+#print axioms Path103.Full.projection

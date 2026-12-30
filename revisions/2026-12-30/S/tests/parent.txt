@@ -1,0 +1,3 @@
+import ExamplesBoundary103
+open Path103 Path103.Geometry Path103.Five Path103.Tables Path103.Examples
+example : hf (project (tr .U) twiceXE) = 2 := by decide
